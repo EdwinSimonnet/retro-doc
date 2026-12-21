@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Full, reproducible pipeline: deletes results/ and graph_exports/by-joern/, then regenerates
+# Full, reproducible pipeline: deletes results/ and graphs_exports/results/by-joern/, then regenerates
 # everything from scratch.
 #
 # Usage (Git Bash, from any folder):   bash scripts/run_all.sh
@@ -13,9 +13,9 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"     # testing/comparison/
 TESTING="$(cd "$ROOT/.." && pwd)"                             # retro-doc/testing/
 JOERN_HOME="${JOERN_HOME:-/c/Developpement/Joern-cli}"
-export JAVATEST_SRC="${JAVATEST_SRC:-$TESTING/repos-test/JavaTest}"
+export JAVATEST_SRC="${JAVATEST_SRC:-$TESTING/repos_test/JavaTest}"
 RES="$ROOT/results"
-BY_JOERN="$TESTING/graph_exports/by-joern"                    # must match config.BY_JOERN
+BY_JOERN="$TESTING/graphs_exports/results/by-joern"                  # must match config.BY_JOERN
 export PYTHONDONTWRITEBYTECODE=1                                # no __pycache__ in scripts/
 
 REPO="$(cd "$TESTING/.." && pwd)"                             # retro-doc/
@@ -43,9 +43,9 @@ echo "== 2. Joern: export the native AST and CFG (one DOT file per method)"
 echo "== 3. Joern: export the full graph as JSON (input of the comparison)"
 "$JOERN_HOME/joern-export.bat" "$(win "$RES/joern/cpg.bin")" --repr all --format graphson -o "$(win "$RES/joern/graphson")"
 
-echo "== 4. Joern: copy laid out like the retro-doc export, in graph_exports/by-joern (for side-by-side reading)"
+echo "== 4. Joern: copy laid out like the retro-doc export, in graphs_exports/results/by-joern (for side-by-side reading)"
 rm -rf "$BY_JOERN"
-python "$TESTING/scripts/export_graphs_joern.py"
+python "$TESTING/graphs_exports/scripts/export_graphs_joern.py"
 
 echo "== 5. Reference: compile with javac, disassemble with javap"
 CLASSES="$(mktemp -d)"

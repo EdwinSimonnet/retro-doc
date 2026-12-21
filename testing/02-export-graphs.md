@@ -38,19 +38,19 @@ Affiche pour chaque dépôt : `_id`, URL, et nombre de graphes AST (utile pour r
 
 ## 2. Lancer l'export avec `export_graphs_retro-doc.py`
 
-Le script [scripts/export_graphs_retro-doc.py](scripts/export_graphs_retro-doc.py) relie chaque graphe à son fichier source et écrit les JSON dans une arborescence qui reprend celle du dépôt.
+Le script [graphs_exports/scripts/export_graphs_retro-doc.py](graphs_exports/scripts/export_graphs_retro-doc.py) relie chaque graphe à son fichier source et écrit les JSON dans une arborescence qui reprend celle du dépôt.
 
 Il se lance depuis le dossier `worker`, dont l'environnement `uv` fournit `pymongo` :
 
 ```bash
 cd worker
-uv run python ../testing/scripts/export_graphs_retro-doc.py <repo_id> [dossier_de_sortie]
+uv run python ../testing/graphs_exports/scripts/export_graphs_retro-doc.py <repo_id> [dossier_de_sortie]
 ```
 
 Exemple :
 
 ```bash
-uv run python ../testing/scripts/export_graphs_retro-doc.py 6650xxxxxxxxxxxxxxxxxxxx ../testing/graph_exports/by-retro-doc
+uv run python ../testing/graphs_exports/scripts/export_graphs_retro-doc.py 6650xxxxxxxxxxxxxxxxxxxx ../testing/graphs_exports/results/by-retro-doc
 ```
 
 | Argument             | Obligatoire | Description                                              |

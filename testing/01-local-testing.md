@@ -87,7 +87,7 @@ npm install # dépendances du front
 
 ```bash
 docker run -d --name retro-mongo -p 27017:27017 mongo:7
-# relancer : docker start retro-mongo
+# pour relancer : docker start retro-mongo
 ```
 - **Ce que ça fait** : télécharge l'image MongoDB 7 et la démarre en arrière-plan (`-d`). Le conteneur s'appelle `retro-mongo`, et son port est exposé sur `localhost:27017`.
 - **Pourquoi** : c'est la base de données de l'application. Elle stocke les dépôts, les fichiers, les graphes AST/CFG/DFG, les documentations, l'état des analyses et l'historique du chatbot. En production, c'est Cosmos DB.
@@ -149,7 +149,7 @@ uv run uvicorn app.main:app --host localhost --port 8000
   - `uvicorn` lance le serveur web sur l'application FastAPI définie dans `app/main.py`, accessible seulement depuis ton PC.
   - Au démarrage, il se connecte à Azurite et à MongoDB.
 - **Pourquoi** : c'est l'API centrale. Elle gère l'authentification (simulée en local), l'upload du code, le déclenchement du worker, les graphes, le chatbot et la deep analysis.
-- Astuce : ajoute `--reload` pour un redémarrage automatique quand tu modifies le code.
+- Astuce : ajoute `--reload` pour un redémarrage automatique quand le code est modifié.
 
 ## 6. Terminal 4 : Front (port 4200)
 

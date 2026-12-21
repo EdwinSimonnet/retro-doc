@@ -7,8 +7,8 @@ layout as the retro-doc export:
 Not used by the comparison itself: it only provides a copy of the Joern graphs that can be
 opened side by side with the retro-doc export.
 
-Usage: python testing/scripts/export_graphs_joern.py [graphson] [output_dir]
-    defaults: testing/comparison/results/joern/graphson/export.json -> testing/graph_exports/by-joern
+Usage: python testing/graphs_exports/scripts/export_graphs_joern.py [graphson] [output_dir]
+    defaults: testing/comparison/results/joern/graphson/export.json -> testing/graphs_exports/results/by-joern
 """
 
 import json
@@ -18,7 +18,7 @@ from collections import defaultdict
 from pathlib import Path
 
 # config.py and joern_graph.py live with the comparison scripts
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "comparison" / "scripts"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "comparison" / "scripts"))
 
 import config
 from joern_graph import Cpg

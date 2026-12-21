@@ -10,7 +10,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent           # testing/comparison/
 TESTING = ROOT.parent                                   # retro-doc/testing/
-GRAPH_EXPORTS = TESTING / "graph_exports"               # by-retro-doc/ and by-joern/
+GRAPH_EXPORTS = TESTING / "graphs_exports" / "results"   # by-retro-doc/ and by-joern/
 REPO = TESTING.parent                                   # retro-doc/
 
 
@@ -24,7 +24,7 @@ def display_path(path):
 
 # ----------------------------------------------------------------------------- inputs
 SOURCES = Path(os.environ.get("JAVATEST_SRC")
-               or TESTING / "repos-test" / "JavaTest")
+               or TESTING / "repos_test" / "JavaTest")
 RETRO_DOC = Path(os.environ.get("RETRO_DOC_EXPORT")
                  or GRAPH_EXPORTS / "by-retro-doc" / "JavaTest")
 PROJECT_NAME = SOURCES.name

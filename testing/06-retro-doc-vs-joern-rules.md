@@ -10,12 +10,12 @@ mention contraire.
 
 | Section | Ce qu'elle juge | Où c'est codé |
 |---|---|---|
-| [1. Texte du code](#1-texte-du-code) | Un texte fourni par un outil reproduit-il le code ? | `compare.py`, `text_matches` |
-| [2. AST](#2-ast) | Chaque information de structure | `compare.py`, `compare_type`, `compare_method` |
-| [3. CFG](#3-cfg) | Chaque enchaînement, et la complexité | `java_reference.py`, `compare.py`, `compare_cfg` |
-| [4. Texte des points du CFG](#4-texte-des-points-du-cfg) | Le libellé de chaque point du CFG | `compare.py`, `label_check` |
-| [5. Types d'altérations](#5-types-daltérations) | Classement des textes faux | `report.py`, `text_alteration_kind` |
-| [6. Verdict](#6-verdict) | Quel outil l'emporte | `report.py`, `CRITERIA` |
+| [1. Texte du code](#1-texte-du-code) | Un texte fourni par un outil reproduit-il le code ? | `compare.py`  |
+| [2. AST](#2-ast) | Chaque information de structure | `compare.py`  |
+| [3. CFG](#3-cfg) | Chaque enchaînement, et la complexité | `java_reference.py` / `compare.py`  |
+| [4. Texte des points du CFG](#4-texte-des-points-du-cfg) | Le libellé de chaque point du CFG | `compare.py`  |
+| [5. Types d'altérations](#5-types-daltérations) | Classement des textes faux | `report.py`  |
+| [6. Verdict](#6-verdict) | Quel outil l'emporte | `report.py`  |
 
 ---
 

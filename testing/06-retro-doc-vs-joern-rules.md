@@ -55,6 +55,32 @@ points du CFG (§ 4).
 | **Ligne de fin** | La ligne de l'accolade fermante est exigée. |
 | **Instructions** | Seules les lignes portant une instruction exécutable selon le bytecode sont examinées. Une déclaration sans valeur, comme `double x;`, n'en est pas une. Le texte est jugé selon le § 1. |
 
+Le tableau ci-dessus fait deux choses :
+
+- il donne la **liste des informations examinées** (modificateurs, types, classe mère, lignes,
+  instructions…) ;
+- pour chacune, il donne la **règle** qui dit si elle est correcte.
+
+Chaque information attendue est donc, pour chaque outil, dans l'un de ces trois états :
+
+| État | Signification |
+|---|---|
+| **non fournie** | L'outil ne donne pas cette information. |
+| **fournie et correcte** | L'outil la donne, et elle respecte la règle ci-dessus. |
+| **fournie mais fausse** | L'outil la donne, mais elle ne respecte pas la règle. |
+
+Exemple pour une méthode déclarée ligne 12 et fermée ligne 20 :
+
+| Information | L'outil donne | État |
+|---|---|---|
+| Ligne de fin | 20 | fournie et correcte (c'est l'accolade fermante) |
+| Ligne de fin | 19 | fournie mais fausse |
+| Modificateurs d'un champ `private final` | `private` | fournie mais fausse (égalité stricte exigée) |
+| Texte de l'instruction `x += y;` | `x = y` | fournie mais fausse (pas un extrait du code, § 1) |
+| Ligne de fin | rien | non fournie |
+
+Ces états servent aux deux premiers critères du verdict (§ 6).
+
 ## 3. CFG
 
 ### 3.1 Enchaînements
@@ -129,17 +155,31 @@ la première règle qui s'applique :
 
 *Codé dans : `report.py`, liste `CRITERIA`.*
 
-Le rapport compare les deux outils sur une liste fixe de critères :
+Les sections 1 à 4 ne donnent pas de résultat final : elles classent chaque élément (correct,
+faux, manquant…) et produisent des compteurs. Le verdict reprend 8 de ces compteurs et compare
+les deux outils critère par critère :
 
-| Critère | Le meilleur est celui qui a la valeur… |
-|---|---|
-| Informations d'AST fournies | la plus élevée |
-| Informations d'AST fournies et correctes | la plus élevée |
-| Méthodes ayant un CFG | la plus élevée |
-| Enchaînements de référence retrouvés | la plus élevée |
-| Enchaînements impossibles | **la plus faible** |
-| CFG entièrement corrects | la plus élevée |
-| Textes de points altérés | **la plus faible** |
-| Complexités conformes à une convention | la plus élevée |
+| Critère | Règles utilisées | Le meilleur est celui qui a la valeur… |
+|---|---|---|
+| Informations d'AST fournies | § 2, liste des informations examinées. On compte celles que l'outil fournit, qu'elles soient correctes ou fausses. Aucune règle de correction n'est appliquée, donc le § 1 n'intervient pas. | la plus élevée |
+| Informations d'AST fournies et correctes | § 2, règles de correction, et § 1 pour le texte des instructions. On ne compte que les informations correctes. | la plus élevée |
+| Méthodes ayant un CFG | § 3 | la plus élevée |
+| Enchaînements de référence retrouvés | § 3.1, classement **correct** | la plus élevée |
+| Enchaînements impossibles | § 3.1, classement **impossible** | **la plus faible** |
+| CFG entièrement corrects | § 3.1, définition de « entièrement correct » | la plus élevée |
+| Textes de points altérés | § 4, catégorie **altéré**, avec la règle du § 1 | **la plus faible** |
+| Complexités conformes à une convention | § 3.2 | la plus élevée |
 
-Le rapport indique combien de critères chaque outil remporte.
+L'écart entre les deux premiers critères est le nombre d'informations d'AST fausses.
+
+Le § 5 (types d'altérations) n'entre dans aucun critère : il sert seulement à expliquer les
+erreurs dans le rapport.
+
+Pour chaque critère, l'outil qui a la meilleure valeur gagne le critère. Si les deux valeurs
+sont égales, le critère est compté comme une égalité. Le rapport indique combien de critères
+chaque outil remporte, par exemple : « Joern est meilleur sur 5 critères, retro-doc sur 2,
+égalité sur 1 ».
+
+Ce décompte n'utilise **aucune pondération** : tous les critères ont le même poids. **L'écart
+entre les valeurs n'est pas pris en compte** : gagner un critère de peu ou de beaucoup rapporte
+la même chose.

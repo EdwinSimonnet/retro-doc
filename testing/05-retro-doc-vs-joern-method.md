@@ -3,16 +3,15 @@
 | # | Fichier | Contenu |
 |---|---|---|
 | **5** | **Objectif et méthode** (ce fichier) | Ce qu'on cherche à savoir, comment on compare |
-| 6 | [Règles de jugement](06-retro-doc-vs-joern-rules.md) | Comment chaque information est jugée correcte ou non |
-| 7 | [Contrôle du comparateur](07-retro-doc-vs-joern-checks.md) | Comment on s'assure que le programme de comparaison juge bien |
-| 8 | [Lancer la comparaison](08-retro-doc-vs-joern-run.md) | Prérequis, commande unique, étapes, scripts |
-| 9 | [Lire les résultats](09-retro-doc-vs-joern-results.md) | Fichiers produits, rapport, fiche de relecture |
+| 6 | [Règles de jugement et métriques](06-retro-doc-vs-joern-rules.md) | Comment chaque information est jugée, puis comment on calcule précision, rappel et F-mesure |
+| 7 | [Lancer la comparaison](07-retro-doc-vs-joern-run.md) | Versions exigées, commande unique, étapes, contrôles automatiques, scripts |
+| 8 | [Lire les résultats](08-retro-doc-vs-joern-results.md) | Fichiers produits, rapport, `metrics.json` |
 
 > **Ces documents ne contiennent aucun résultat.** Ils expliquent ce qui est fait, comment, et
-> comment le refaire. Tous les chiffres, tableaux, exemples et verdicts sont dans
+> comment le refaire. Tous les chiffres, tableaux, exemples et conclusions sont dans
 > `comparison/results/analysis/report.md`, un fichier écrit entièrement par un programme et
-> régénéré à l'identique à chaque exécution. Aucun résultat ne provient d'une analyse faite à la
-> main ou par un assistant.
+> régénéré à l'identique à chaque exécution. Aucune étape n'est faite à la main ou par un
+> assistant : ni le calcul, ni le contrôle, ni la rédaction des conclusions.
 
 ---
 
@@ -23,11 +22,13 @@
 **Joern** est un outil open source qui produit lui aussi des AST et des CFG, ainsi que beaucoup
 d'autres graphes.
 
-La demande comporte trois questions :
+La comparaison répond à trois questions :
 
 1. produire avec Joern les AST et CFG d'un projet de test ;
-2. vérifier que les AST et CFG de Joern contiennent les informations trouvées par retro-doc ;
-3. déterminer lesquels sont les meilleurs : ceux de Joern ou ceux de retro-doc.
+2. **Joern trouve-t-il tout ce que retro-doc trouve ?** Mesuré par le **taux d'inclusion** :
+   parmi les informations justes chez retro-doc, la part qui est aussi juste chez Joern ;
+3. **Joern fait-il mieux que retro-doc ?** Mesuré par la **précision**, le **rappel** et la
+   **F-mesure** de chaque outil par rapport à une référence.
 
 **Périmètre**
 
@@ -48,6 +49,12 @@ La demande comporte trois questions :
   produit par le compilateur officiel `javac` et peut être lu en clair avec `javap`.
 - **Complexité cyclomatique** : le nombre de chemins indépendants dans une méthode. Plus il est
   élevé, plus la méthode est difficile à comprendre et à tester.
+- **Précision** : parmi ce que l'outil affirme, la part qui est juste. Un outil qui invente des
+  informations a une faible précision.
+- **Rappel** : parmi ce qu'il fallait trouver, la part que l'outil a trouvée juste. Un outil qui
+  oublie des informations a un faible rappel.
+- **F-mesure** (F1) : la moyenne harmonique de la précision et du rappel. Elle n'est élevée que
+  si les deux le sont.
 
 ## 3. Principe : un arbitre indépendant
 
@@ -72,9 +79,35 @@ La référence s'appuie sur deux éléments complémentaires :
   écrits, les annotations, le début et la fin de chaque méthode, le texte des instructions et la
   complexité cyclomatique.
 
-## 4. Ce qui est comparé
+## 4. Déroulement
 
-### 4.1 AST
+```text
+  Joern ─────────┐
+  retro-doc ─────┼──► 1. Jugement : chaque information de chaque outil est      (compare.py)
+  Référence ─────┘       classée correcte, fausse, absente ou impossible
+                                         │
+                                         ▼
+                      2. Phase de test : précision, rappel, F-mesure par      (metrics.py)
+                         famille, et taux d'inclusion retro-doc → Joern
+                                         │
+                                         ▼
+                      3. Rapport : tableaux, listes et conclusions            (report.py)
+                         choisies par des règles fixes
+```
+
+## 5. Ce qui est comparé
+
+Les informations sont regroupées en **cinq familles**, chacune notée séparément :
+
+| Famille | Unité comptée | Question |
+|---|---|---|
+| **Faits d'AST** | une information élémentaire de structure | La structure du code est-elle juste ? |
+| **Étapes du CFG** | une instruction | Chaque instruction est-elle présente dans le CFG ? |
+| **Enchaînements du CFG** | un passage possible d'une instruction à une autre | L'ordre d'exécution est-il juste ? |
+| **Libellés du CFG** | une instruction | Le texte affiché sur le point du CFG reproduit-il le code ? |
+| **Complexité cyclomatique** | une méthode | La complexité donnée est-elle juste ? |
+
+### 5.1 Faits d'AST
 
 Le programme relève chaque information élémentaire de structure du projet :
 
@@ -86,17 +119,13 @@ Le programme relève chaque information élémentaire de structure du projet :
   modificateurs, annotations, lignes de début et de fin ;
 - pour chaque ligne qui porte une instruction : la présence de cette instruction et son texte.
 
-Pour chaque information, il note la valeur de la référence, celle de Joern et celle de
-retro-doc, puis juge chaque outil : **présent** ou absent et, s'il est présent, **correct** ou
-non.
-
-### 4.2 CFG
+### 5.2 CFG
 
 Pour chaque méthode et chaque constructeur qui contient du code, le programme compare **trois
-CFG** : celui de Joern, celui de retro-doc et celui de la référence. Il vérifie aussi que le
-texte affiché sur chaque point du CFG reproduit bien le code.
+CFG** : celui de Joern, celui de retro-doc et celui de la référence. Il en tire les étapes, les
+enchaînements, les libellés et la complexité.
 
-### 4.3 Ce qui n'est pas comparé
+### 5.3 Ce qui n'est pas comparé
 
 - Les méthodes générées par le compilateur et absentes du source : constructeur par défaut,
   `values()`/`valueOf()` des enums, initialisations statiques, méthodes de pont.
@@ -104,7 +133,7 @@ texte affiché sur chaque point du CFG reproduit bien le code.
   comme une méthode, mais la ligne où la lambda est écrite reste une étape de la méthode qui la
   contient.
 
-## 5. Ramener les CFG au même niveau de détail
+## 6. Ramener les CFG au même niveau de détail
 
 Les deux outils ne découpent pas le code au même niveau de détail :
 
@@ -126,18 +155,34 @@ règle pour tous :
 Les règles qui décident ensuite si un enchaînement est correct, manquant ou impossible sont dans
 le [fichier 6](06-retro-doc-vs-joern-rules.md#3-cfg).
 
-## 6. Limites de la démarche
+## 7. Versions figées
+
+Les résultats dépendent des versions de Joern et de `javac` : une autre version de Joern peut
+produire d'autres graphes, ou les écrire dans un autre format ; une autre version de `javac` peut
+compiler autrement certaines constructions. L'étude est donc **figée sur une version de chacun**
+(données dans le [fichier 7](07-retro-doc-vs-joern-run.md#1-prérequis)).
+
+`run_all.sh` vérifie ces versions **avant toute autre action** et s'arrête si elles diffèrent.
+Il n'y a donc pas de tests du comparateur sur des cas connus : avec des entrées fixes, le
+comparateur donne toujours le même résultat. Changer de version est une décision explicite, qui
+oblige à revérifier les résultats (voir le
+[fichier 7](07-retro-doc-vs-joern-run.md#5-changer-de-version-de-joern-ou-de-javac)).
+
+## 8. Limites de la démarche
 
 - **Un seul projet**, petit et en Java. Les conclusions valent pour ce projet. Un autre projet
   se compare en changeant `JAVATEST_SRC` et `RETRO_DOC_EXPORT` (voir le
-  [fichier 8](08-retro-doc-vs-joern-run.md#1-prérequis)).
+  [fichier 7](07-retro-doc-vs-joern-run.md#1-prérequis)).
 - **Les CFG sont comparés au niveau de l'instruction**, pas au niveau plus fin de chaque morceau
-  d'expression, que retro-doc ne représente pas.
+  d'expression, que retro-doc ne représente pas. Plusieurs instructions écrites sur une même
+  ligne comptent pour une seule étape.
 - **Les enchaînements vers un `catch` ne sont exigés d'aucun outil.** Ils sont seulement
   acceptés.
-- **La référence dépend du compilateur** `javac`. Sa version est notée dans `versions.txt`.
+- **La référence dépend du compilateur** `javac` et de l'analyse du source faite par
+  `java_reference.py`.
 - **L'export retro-doc est pris tel quel.** S'il est régénéré, il faut relancer la comparaison.
-- **Les tests du comparateur ne couvrent que des cas connus** de `JavaTest`. Ils garantissent
-  que le comparateur ne se dégrade pas sur ces cas, pas qu'il juge bien tous les autres. C'est le
-  rôle de la fiche de relecture (voir le [fichier 7](07-retro-doc-vs-joern-checks.md)).
+- **Le jugement du comparateur n'est pas vérifié par un humain.** Seuls des contrôles de
+  cohérence automatiques et génériques sont faits (voir le
+  [fichier 7](07-retro-doc-vs-joern-run.md#4-contrôles-automatiques)).
+- **Seule l'exactitude est mesurée**, pas la lisibilité des graphes pour un lecteur humain.
 - **Le DFG n'est pas comparé** (voir § 1).

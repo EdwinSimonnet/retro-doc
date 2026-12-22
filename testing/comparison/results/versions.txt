@@ -1,4 +1,4 @@
-joern: 4.0.697
-javac: javac 21.0.2
-python: Python 3.13.5
+joern: 4.0.697 (expected: 4.0.697)
+javac: javac 21.0.2 (expected major version: 21)
+python: Python 3.12.12
 sources: retro-doc/testing/repos_test/JavaTest

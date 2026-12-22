@@ -1,10 +1,11 @@
-# Comparaison retro-doc / Joern — 2. Règles de jugement
+# Comparaison retro-doc / Joern — 2. Règles de jugement et métriques
 
 Précédent : [1. Objectif et méthode](05-retro-doc-vs-joern-method.md) ·
-Suivant : [3. Contrôle du comparateur](07-retro-doc-vs-joern-checks.md)
+Suivant : [3. Lancer la comparaison](07-retro-doc-vs-joern-run.md)
 
 Ce fichier explique **comment le programme de comparaison décide** qu'une information donnée par
-un outil est juste ou fausse, puis **comment il désigne le meilleur outil**.
+un outil est juste ou fausse, puis **comment il en tire les métriques** (précision, rappel,
+F-mesure, taux d'inclusion).
 
 ---
 
@@ -15,10 +16,10 @@ Chaque information produite par **Joern** et par **retro-doc** est comparée à 
 [fichier 5](05-retro-doc-vs-joern-method.md#3-principe--un-arbitre-indépendant)). Ce fichier
 donne les règles de cette comparaison.
 
-Le traitement se fait en trois étapes :
+Le traitement se fait en deux étapes :
 
 ```text
- ÉTAPE 1 — Juger chaque information, une par une (sections 1 à 4)
+ ÉTAPE 1 — Juger chaque information, une par une (sections 1 à 4)          compare.py
 
    Section 1 — Texte du code : règle commune, ne produit aucun compteur.
    Elle dit si un texte recopié par un outil est fidèle au code.
@@ -28,24 +29,23 @@ Le traitement se fait en trois étapes :
             ▼                                                 ▼
    ┌──────────────────┐  ┌──────────────────────┐  ┌──────────────────────┐
    │ Section 2 — AST  │  │ Section 3 — CFG      │  │ Section 4 — Texte    │
-   │ structure        │  │ enchaînements et     │  │ des points du CFG    │
-   │ du code          │  │ complexité           │  │                      │
+   │ structure        │  │ étapes, enchaîne-    │  │ des points du CFG    │
+   │ du code          │  │ ments, complexité    │  │                      │
    │                  │  │ (aucun texte jugé :  │  │                      │
    │                  │  │ pas de section 1)    │  │                      │
    └────────┬─────────┘  └──────────┬───────────┘  └──────────┬───────────┘
             │                       │                         │
             └───────────────────────┼─────────────────────────┘
                                     │  chaque information reçoit un classement :
-                                    │  « correcte », « fausse », « non fournie »…
+                                    │  « correcte », « fausse », « non fournie »,
+                                    │  « impossible », « neutre »
                                     ▼
- ÉTAPE 2 — Compter les classements : on obtient des compteurs pour chaque outil
-                                    │
-                                    ▼
- ÉTAPE 3 — Section 6, Verdict : on compare 8 compteurs entre les deux outils
-           et on indique qui gagne chaque critère
+ ÉTAPE 2 — Section 6, Métriques : pour chaque famille et chaque outil,         metrics.py
+           vrais positifs, faux positifs, faux négatifs, puis précision,
+           rappel, F-mesure ; taux d'inclusion retro-doc → Joern
 
  En parallèle : Section 5, Types d'altérations = classement des textes faux par type d'erreur.
-                Sert à expliquer les erreurs dans le rapport, n'intervient pas dans le verdict.
+                Sert à expliquer les erreurs dans le rapport, n'intervient pas dans les métriques.
 ```
 
 Lecture du schéma :
@@ -55,12 +55,12 @@ Lecture du schéma :
 - La section 3 ne juge aucun texte : elle ne regarde que l'ordre des instructions et la
   complexité. Elle n'utilise donc ni la section 1, ni la section 2.
 - Les sections 2, 3 et 4 sont **indépendantes entre elles** : chacune juge un aspect différent et
-  fournit ses propres compteurs au verdict.
+  fournit ses propres classements aux métriques.
 
 Points importants :
 
-- Les sections 1 à 4 **ne désignent pas de gagnant**. Elles ne font que classer.
-- Seule la section 6 compare les deux outils.
+- Les sections 1 à 4 **ne calculent aucun score**. Elles ne font que classer.
+- Seule la section 6 calcule les métriques et compare les deux outils.
 - Les règles sont **les mêmes pour les deux outils**, avec une seule exception, signalée au § 2
   (et elle avantage retro-doc).
 - Ces règles sont des **choix de méthode** : on aurait pu en faire d'autres. Elles sont codées
@@ -74,7 +74,7 @@ Points importants :
 | [3. CFG](#3-cfg) | Les enchaînements entre instructions sont-ils justes ? La complexité est-elle juste ? | § 6 |
 | [4. Texte des points du CFG](#4-texte-des-points-du-cfg) | Le libellé de chaque point du CFG reproduit-il le code ? | § 6 |
 | [5. Types d'altérations](#5-types-daltérations) | Quand un texte est faux, de quelle façon l'est-il ? | rapport seulement |
-| [6. Verdict](#6-verdict) | Quel outil l'emporte ? | — |
+| [6. Métriques](#6-métriques) | Quelle précision, quel rappel, quelle F-mesure pour chaque outil ? Joern retrouve-t-il ce que trouve retro-doc ? | rapport |
 
 ---
 
@@ -121,7 +121,8 @@ Pour chaque information attendue, chaque outil se retrouve dans **un seul** de c
 | **fournie mais fausse** | L'outil la donne mais elle ne respecte pas la règle. |
 
 Distinguer « non fournie » et « fournie mais fausse » est important : un outil qui ne dit rien
-n'est pas jugé comme un outil qui se trompe. Le verdict (§ 6) compte les deux séparément.
+n'est pas jugé comme un outil qui se trompe : une information fausse baisse la précision **et**
+le rappel, une information non fournie ne baisse que le rappel (voir § 6).
 
 ### 2.2 Les règles, information par information
 
@@ -280,52 +281,87 @@ première qui correspond est retenue :
 | 6 | Négation `!` perdue | `estVide()` pour `!estVide()` |
 | 7 | Autre différence | |
 
-**Cette section ne compte pas dans le verdict.** Elle sert seulement à expliquer les erreurs
+**Cette section ne compte pas dans les métriques.** Elle sert seulement à expliquer les erreurs
 dans le rapport.
 
 *Codé dans : `report.py`, fonction `text_alteration_kind`.*
 
 ---
 
-## 6. Verdict
+## 6. Métriques
 
-**À quoi ça sert.** C'est ici, et seulement ici, que les deux outils sont comparés.
+**À quoi ça sert.** C'est la **phase de test** : elle transforme les classements des sections 2
+à 4 en scores comparables entre les deux outils. C'est ici, et seulement ici, que les deux outils
+sont comparés.
 
-À la fin des sections 1 à 4, on a pour chaque outil des **compteurs** (combien d'informations
-justes, combien d'enchaînements impossibles, etc.). Le verdict en retient **8**, appelés
-**critères**. Pour chacun, il regarde quel outil a la meilleure valeur :
+### 6.1 Vrais positifs, faux positifs, faux négatifs
 
-| # | Critère | D'où vient le compteur (section) | Le meilleur a la valeur… |
-|---|---|---|---|
-| 1 | Informations d'AST **fournies** | § 2 : on compte les informations données, **justes ou fausses**. Seule la quantité compte ici. | la plus **élevée** |
-| 2 | Informations d'AST **fournies et correctes** | § 2 (et § 1 pour le texte des instructions) : on ne compte que les justes. | la plus **élevée** |
-| 3 | Méthodes ayant un CFG | § 3 : combien de méthodes ont reçu un CFG de l'outil. | la plus **élevée** |
-| 4 | Enchaînements de référence retrouvés | § 3.1 : nombre d'enchaînements **corrects**. | la plus **élevée** |
-| 5 | Enchaînements impossibles | § 3.1 : nombre d'enchaînements **impossibles**. | la plus **faible** |
-| 6 | CFG entièrement corrects | § 3.1 : nombre de méthodes dont le CFG est **entièrement correct**. | la plus **élevée** |
-| 7 | Textes de points altérés | § 4 : nombre de points **altérés** (avec la règle du § 1). | la plus **faible** |
-| 8 | Complexités conformes | § 3.2 : nombre de méthodes dont la complexité est **conforme**. | la plus **élevée** |
+Pour chaque **famille** d'éléments et chaque outil, chaque élément est compté dans une case :
 
-Remarques :
+- **VP** (vrai positif) : un élément de la référence que l'outil donne **correctement** ;
+- **FP** (faux positif) : un élément que l'outil donne mais qui est **faux** ou **impossible**
+  d'après la référence ;
+- **FN** (faux négatif) : un élément de la référence que l'outil **ne retrouve pas
+  correctement** (non fourni, faux, ou méthode pour laquelle l'outil n'a pas de CFG).
 
-- Les critères 1 et 2 vont ensemble : le premier mesure **la quantité**, le second **la
-  qualité**. La différence entre les deux donne le nombre d'informations d'AST fausses.
-- Pour les critères 5 et 7, ce sont des erreurs : **moins** il y en a, mieux c'est.
-- Le § 5 n'apparaît dans aucun critère.
+Une information fournie mais fausse compte donc à la fois en FP (l'outil a affirmé quelque chose
+de faux) et en FN (l'information juste n'a pas été trouvée).
 
-**Le décompte final.** Pour chaque critère, l'outil qui a la meilleure valeur **gagne** ce
-critère ; si les deux valeurs sont égales, c'est une **égalité**. Le rapport annonce ensuite le
-total, sous la forme : « Joern est meilleur sur *a* critères, retro-doc sur *b*, égalité sur
-*c* » (avec *a* + *b* + *c* = 8).
+| Famille | Unité | VP | FP | FN | Neutre (ni compté, ni pénalisé) |
+|---|---|---|---|---|---|
+| **Faits d'AST** (§ 2) | une information | fournie et correcte | fournie mais fausse | non fournie, ou fausse | — |
+| **Étapes du CFG** (§ 3.1) | une instruction de la référence | étape présente | étape qui n'existe pas dans la référence | étape absente, ou méthode sans CFG | ENTRÉE et SORTIE (ce ne sont pas des instructions) |
+| **Enchaînements du CFG** (§ 3.1) | un enchaînement de la référence | **correct** | **impossible** | **manquant**, ou méthode sans CFG | **exceptionnels** (vers un `catch`) et **approximatifs** (depuis le `try`) |
+| **Libellés du CFG** (§ 4) | une instruction de la référence | l'instruction porte au moins un libellé **fidèle** ou **implicite rendu explicite** | chaque libellé **altéré** | instruction sans libellé fidèle, ou méthode sans CFG | libellés **techniques** |
+| **Complexité** (§ 3.2) | une méthode | valeur **conforme** | valeur donnée mais non conforme | valeur non conforme ou absente | — |
 
-Deux limites à garder en tête en lisant ce décompte :
+### 6.2 Précision, rappel, F-mesure
 
-- **Tous les critères pèsent pareil.** Gagner sur « complexités conformes » compte autant que
-  gagner sur « enchaînements impossibles ».
-- **L'écart n'est pas pris en compte.** Gagner un critère d'une seule unité ou de plusieurs
-  centaines rapporte la même chose : un critère gagné.
+À partir de ces trois nombres, pour chaque famille et chaque outil :
 
-Pour se faire une opinion complète, il faut donc regarder aussi les valeurs elles-mêmes, qui sont
-données dans le rapport (voir le [fichier 9](09-retro-doc-vs-joern-results.md)).
+| Mesure | Formule | Ce qu'elle dit |
+|---|---|---|
+| **Précision** | VP / (VP + FP) | Quand l'outil affirme quelque chose, a-t-il raison ? |
+| **Rappel** | VP / (VP + FN) | L'outil trouve-t-il tout ce qu'il y a à trouver ? |
+| **F-mesure (F1)** | 2 × précision × rappel / (précision + rappel) | Une seule note qui n'est bonne que si les deux le sont |
 
-*Codé dans : `report.py`, liste `CRITERIA`.*
+Les trois valeurs vont de 0 à 1 (1 = parfait). Si un outil ne fournit rien dans une famille, sa
+précision n'est pas définie (notée « – ») et sa F-mesure vaut 0.
+
+**Exemple** (méthode `abs` du § 3.1, 5 enchaînements de référence). Un outil qui dessine
+ENTRÉE → 2, 2 → 3, 3 → SORTIE et 4 → SORTIE a 3 VP (ENTRÉE → 2, 2 → 3, 4 → SORTIE), 1 FP
+(3 → SORTIE, impossible) et 2 FN (2 → 4 et 3 → 4, manquants). Précision = 3/4 = 0,75 ;
+rappel = 3/5 = 0,60 ; F1 = 2 × 0,75 × 0,60 / 1,35 ≈ 0,67.
+
+Le rapport donne aussi :
+
+- les mêmes mesures pour **chaque type d'information d'AST** (modificateurs, lignes de fin,
+  texte des instructions…), pour voir où se trouvent les erreurs ;
+- la **moyenne des cinq F-mesures** de chaque outil (moyenne « macro » : chaque famille pèse
+  autant, quel que soit son nombre d'éléments).
+
+### 6.3 Taux d'inclusion : Joern trouve-t-il ce que trouve retro-doc ?
+
+Pour chaque famille, on prend les éléments que **retro-doc donne correctement** (ses VP) et on
+regarde combien sont **aussi donnés correctement par Joern** :
+
+> inclusion retro-doc → Joern = |VP retro-doc ∩ VP Joern| / |VP retro-doc|
+
+Un taux de 100 % signifie que Joern retrouve, juste, tout ce que retro-doc trouve juste. Le
+rapport liste **chaque élément** juste chez retro-doc mais absent ou faux chez Joern. Le taux
+inverse (Joern → retro-doc) est aussi donné.
+
+### 6.4 Conclusions automatiques
+
+Les phrases de conclusion du rapport sont choisies par des règles fixes, sans intervention
+humaine :
+
+| Conclusion | Règle |
+|---|---|
+| « Joern trouve tout ce que retro-doc trouve correctement » | inclusion retro-doc → Joern = 100 % dans **toutes** les familles. Sinon, le rapport indique le nombre d'exceptions et les familles concernées. |
+| « Joern a une meilleure F1 dans : … » | familles où F1 Joern > F1 retro-doc |
+| « retro-doc a une meilleure F1 dans : … » | familles où F1 retro-doc > F1 Joern |
+| « Même F1 dans : … » | familles où les deux F1 sont égales |
+
+*Codé dans : `metrics.py` (toutes les mesures, écrites dans `metrics.json`) ; `report.py`
+(tableaux et phrases de conclusion).*

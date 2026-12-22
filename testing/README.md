@@ -10,11 +10,10 @@ Guides pour lancer Retro-Doc en local, exporter les graphes générés et les co
 | 2 | [Exporter les graphes AST / CFG / DFG](02-export-graphs.md) | Trouver l'`_id` du dépôt analysé dans MongoDB, puis exporter ses graphes en JSON avec [`graphs_exports/scripts/export_graphs_retro-doc.py`](graphs_exports/scripts/export_graphs_retro-doc.py). |
 | 3 | [Joern](03-joern.md) | Présentation de Joern, installation sous Windows, création du CPG, export des graphes avec `joern-export` et visualisation des fichiers DOT. |
 | 4 | [Bug Windows : `joern cpg.bin`](04-joern-bug-windows.md) | Pourquoi `joern <chemin\vers\cpg.bin>` plante au démarrage sous Windows, comment contourner le problème et utiliser la version corrigée. |
-| 5 | [Comparaison retro-doc / Joern : objectif et méthode](05-retro-doc-vs-joern-method.md) | Les trois questions posées, la référence indépendante (bytecode + source), ce qui est comparé, la mise au même niveau des CFG, les limites. |
-| 6 | [Comparaison : règles de jugement](06-retro-doc-vs-joern-rules.md) | Comment chaque texte, information d'AST, enchaînement de CFG et complexité est jugé, et comment le verdict est décidé. |
-| 7 | [Comparaison : contrôle du comparateur](07-retro-doc-vs-joern-checks.md) | Contrôles de cohérence, tests sur cas connus de `JavaTest`, fiche de relecture humaine. |
-| 8 | [Comparaison : lancer](08-retro-doc-vs-joern-run.md) | Prérequis, la commande unique `run_all.sh`, ses étapes, la reproductibilité et le rôle de chaque script. |
-| 9 | [Comparaison : lire les résultats](09-retro-doc-vs-joern-results.md) | Fichiers produits, sections du rapport, structure de `results.json`, copie `by-joern/`. |
+| 5 | [Comparaison retro-doc / Joern : objectif et méthode](05-retro-doc-vs-joern-method.md) | Les trois questions posées, la référence indépendante (`javac` + source), les cinq familles comparées, la mise au même niveau des CFG, les versions figées, les limites. |
+| 6 | [Comparaison : règles de jugement et métriques](06-retro-doc-vs-joern-rules.md) | Comment chaque texte, information d'AST, enchaînement de CFG et complexité est jugé, puis comment sont calculés précision, rappel, F-mesure et taux d'inclusion. |
+| 7 | [Comparaison : lancer](07-retro-doc-vs-joern-run.md) | Versions exigées, la commande unique `run_all.sh`, ses étapes, les contrôles automatiques, le changement de version, le rôle de chaque script. |
+| 8 | [Comparaison : lire les résultats](08-retro-doc-vs-joern-results.md) | Fichiers produits, sections du rapport, structure de `results.json` et `metrics.json`, copie `by-joern/`. |
 
 ## Autres contenus du dossier
 
@@ -22,7 +21,7 @@ Guides pour lancer Retro-Doc en local, exporter les graphes générés et les co
 - [`graphs_exports/`](graphs_exports/) : export des graphes (AST, CFG, etc.), organisé comme [`comparison/`](comparison/) :
   - [`scripts/`](graphs_exports/scripts/) : les deux scripts d'export, qui écrivent dans `graphs_exports/results/` :
     - [`export_graphs_retro-doc.py`](graphs_exports/scripts/export_graphs_retro-doc.py) : export des graphes retro-doc depuis MongoDB (voir le guide 2) ;
-    - [`export_graphs_joern.py`](graphs_exports/scripts/export_graphs_joern.py) : graphes Joern rangés comme l'export retro-doc, pour lecture côte à côte uniquement (voir le [guide 9](09-retro-doc-vs-joern-results.md#22-la-copie-testinggraphs_exportsresultsby-joern)).
+    - [`export_graphs_joern.py`](graphs_exports/scripts/export_graphs_joern.py) : graphes Joern rangés comme l'export retro-doc, pour lecture côte à côte uniquement (voir le [guide 8](08-retro-doc-vs-joern-results.md#22-la-copie-testinggraphs_exportsresultsby-joern)).
   - [`results/`](graphs_exports/results/) : graphes exportés, rangés par outil, puis par fichier source :
     - [`by-retro-doc/`](graphs_exports/results/by-retro-doc/) : produit par `graphs_exports/scripts/export_graphs_retro-doc.py` ;
     - [`by-joern/`](graphs_exports/results/by-joern/) : produit par `graphs_exports/scripts/export_graphs_joern.py`. Simple copie des graphes Joern au même format que `by-retro-doc/`, pour les comparer à l'œil si besoin. La comparaison automatique ne l'utilise pas : elle lit directement le graphe complet de Joern (`comparison/results/joern/graphson/export.json`).

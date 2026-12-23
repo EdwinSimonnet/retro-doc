@@ -83,7 +83,7 @@ La référence s'appuie sur deux éléments complémentaires :
 
 ```text
   Joern ─────────┐
-  retro-doc ─────┼──► 1. Jugement : chaque information de chaque outil est      (compare.py)
+  retro-doc ─────┼──► 1. Jugement : chaque information de chaque outil est    (compare.py)
   Référence ─────┘       classée correcte, fausse, absente ou impossible
                                          │
                                          ▼

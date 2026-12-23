@@ -16,10 +16,16 @@ Chaque information produite par **Joern** et par **retro-doc** est comparée à 
 [fichier 5](05-retro-doc-vs-joern-method.md#3-principe--un-arbitre-indépendant)). Ce fichier
 donne les règles de cette comparaison.
 
-Le traitement se fait en deux étapes :
+Le traitement se fait en deux étapes, à partir d'une référence construite à part :
 
 ```text
- ÉTAPE 1 — Juger chaque information, une par une (sections 1 à 4)          compare.py
+ RÉFÉRENCE — La bonne réponse, tirée du source et du bytecode seuls       [java_reference.py]
+             (ne lit jamais les sorties de Joern ni de retro-doc)
+                                    │
+                                    │  appelée par compare.py chaque fois
+                                    │  qu'il a besoin de la bonne réponse
+                                    ▼
+ ÉTAPE 1 — Juger chaque information, une par une (sections 1 à 4)               [compare.py]
 
    Section 1 — Texte du code : règle commune, ne produit aucun compteur.
    Elle dit si un texte recopié par un outil est fidèle au code.
@@ -40,7 +46,7 @@ Le traitement se fait en deux étapes :
                                     │  « correcte », « fausse », « non fournie »,
                                     │  « impossible », « neutre »
                                     ▼
- ÉTAPE 2 — Section 6, Métriques : pour chaque famille et chaque outil,         metrics.py
+ ÉTAPE 2 — Section 6, Métriques : pour chaque famille et chaque outil,          [metrics.py]
            vrais positifs, faux positifs, faux négatifs, puis précision,
            rappel, F-mesure ; taux d'inclusion retro-doc → Joern
 
@@ -50,6 +56,15 @@ Le traitement se fait en deux étapes :
 
 Lecture du schéma :
 
+- **Deux scripts interviennent avant les métriques, avec deux rôles séparés.**
+  `java_reference.py` dit **quelle est la bonne réponse** : enchaînements réels lus dans le
+  bytecode, lignes qui portent une instruction, complexité selon les deux conventions… Il ne
+  regarde aucun des deux outils. `compare.py` lit les graphes de Joern et de retro-doc et dit
+  **si chaque outil a donné la bonne réponse**. Il appelle `java_reference.py` pour l'obtenir.
+  Cette séparation fait de la référence un arbitre indépendant
+  ([fichier 5](05-retro-doc-vs-joern-method.md#3-principe--un-arbitre-indépendant)). C'est pour
+  ça que certaines lignes *Codé dans* citent les deux scripts : `java_reference.py` pour la bonne
+  réponse, `compare.py` pour le jugement.
 - Une flèche partant de la section 1 signifie « applique la règle de la section 1 ». Seules les
   sections 2 et 4 jugent du texte recopié du code ; elles sont les seules à l'utiliser.
 - La section 3 ne juge aucun texte : elle ne regarde que l'ordre des instructions et la
@@ -66,9 +81,9 @@ Points importants :
 - Ces règles sont des **choix de méthode** : on aurait pu en faire d'autres, et **les scores en
   dépendent**. Le [§ 7](#7-récapitulatif-des-choix-de-méthode) les reprend tous : ce qui a été
   choisi, pourquoi, ce qu'on aurait pu choisir d'autre, et quel outil en profite.
-- Chaque règle est codée dans **une seule fonction** des scripts de `comparison/scripts/`, donnée
-  en fin de chaque section (*Codé dans : …*). Pour tester une autre règle, il suffit de modifier
-  cette fonction puis de relancer la comparaison (voir le [§ 7.4](#74-tester-un-autre-choix)).
+- Chaque règle est codée dans des fonctions précises des scripts de `comparison/scripts/`,
+  données en fin de chaque section (*Codé dans : …*). Pour tester une autre règle, il suffit de
+  modifier la fonction concernée puis de relancer la comparaison (voir le [§ 7.4](#74-tester-un-autre-choix)).
 
 | Section | Question à laquelle elle répond | Utilisée par |
 |---|---|---|
@@ -104,7 +119,35 @@ On **ne tient pas compte** des petites différences de présentation suivantes :
 **Toute autre différence** rend le texte faux. Par exemple, `x = y` pour `x += y;` est faux : ce
 n'est pas un extrait du code, et le sens a changé.
 
-*Codé dans : `compare.py`, fonction `text_matches`.*
+**Comment cette règle agit sur la suite.** Cette section n'est pas une étape du traitement :
+c'est une règle partagée, appelée par deux sections différentes. Chaque outil fournit en effet
+**deux textes distincts** pour une même ligne de code :
+
+- dans son **AST**, le texte de l'instruction, jugé au **§ 2** (famille *Faits d'AST*) ;
+- dans son **CFG**, le libellé du point de cette ligne, jugé au **§ 4** (famille *Libellés du
+  CFG*).
+
+Ces deux textes sont jugés séparément, car ils peuvent différer : chez retro-doc, l'AST et le CFG
+sont deux exports distincts. Un outil peut donc avoir le bon texte dans l'un et un texte déformé
+dans l'autre. Les deux jugements utilisent pourtant la même règle : un même texte reçoit le même
+verdict où qu'il apparaisse.
+
+Exemple avec la ligne `total += prix;` :
+
+| L'outil donne | Verdict du § 1 | Au § 2 (texte de l'instruction dans l'AST) | Au § 4 (libellé du point dans le CFG) |
+|---|---|---|---|
+| `total += prix` | fidèle | information **correcte** : 1 VP | libellé **fidèle** : la ligne compte comme retrouvée (1 VP) |
+| `total = prix` | non fidèle | information **fausse** : 1 FP et 1 FN | libellé **altéré** : 1 FP ; la ligne n'a pas de libellé fidèle : 1 FN |
+
+Conséquence : **modifier cette règle change deux familles de scores à la fois**. Si on exigeait,
+par exemple, une copie exacte, les faits d'AST (texte des instructions) et les libellés du CFG
+baisseraient ensemble.
+
+Le § 3 (enchaînements et complexité) ne regarde que les numéros de ligne et les flèches, jamais
+le texte : il n'utilise pas cette règle.
+
+*Codé dans : `compare.py`, fonction `text_matches`. Elle est appelée par `compare_method` pour le
+§ 2, et par `label_check` pour le § 4.*
 
 ---
 
@@ -311,6 +354,23 @@ Pour chaque **famille** d'éléments et chaque outil, chaque élément est compt
 Une information fournie mais fausse compte donc à la fois en FP (l'outil a affirmé quelque chose
 de faux) et en FN (l'information juste n'a pas été trouvée).
 
+**Pourquoi il n'y a pas de vrais négatifs (VN).** Un VN serait un élément **absent** de la
+référence que l'outil, à raison, **ne donne pas** : une ligne comme `double x;` dont il ne fait
+pas une étape, ou un enchaînement impossible qu'il ne dessine pas (dans la méthode `abs` du
+§ 3.1 : 3 → SORTIE, 4 → 2, 2 → SORTIE…). On ne les compte pas, pour deux raisons :
+
+- **leur nombre n'a pas de sens.** Pour les enchaînements, il faudrait compter toutes les
+  paires d'étapes qui ne sont reliées ni dans la référence, ni chez l'outil, et ce nombre croît
+  comme le carré de la taille de la méthode. Pour les faits d'AST, il faudrait lister tous les
+  faits faux imaginables, et cette liste n'a pas de fin ;
+- **les métriques retenues n'en ont pas besoin.** Précision, rappel et F-mesure (§ 6.2)
+  n'utilisent jamais les VN. Les mesures qui en dépendent, comme l'exactitude
+  (VP + VN) / total, seraient écrasées par cette masse de VN : elles seraient proches de 100 %
+  pour les deux outils et ne permettraient plus de les distinguer.
+
+C'est le cadre habituel de la recherche d'information et de l'extraction : quand l'ensemble des
+négatifs est ouvert ou démesuré, on raisonne en précision, rappel et F-mesure.
+
 | Famille | Unité | VP | FP | FN | Neutre (ni compté, ni pénalisé) |
 |---|---|---|---|---|---|
 | **Faits d'AST** (§ 2) | une information | fournie et correcte | fournie mais fausse | non fournie, ou fausse | — |
@@ -432,7 +492,8 @@ CFG…) sont dans le rapport, section « CFG in detail » (voir le
 
 ### 7.4 Tester un autre choix
 
-Chaque choix est codé dans une seule fonction, indiquée en fin de section (*Codé dans : …*). Pour
+Chaque choix est codé dans les fonctions indiquées en fin de section (*Codé dans : …*) : dans
+`java_reference.py` s'il touche la bonne réponse, dans `compare.py` s'il touche le jugement. Pour
 mesurer l'effet d'un autre choix :
 
 1. modifier cette fonction dans `comparison/scripts/` (par exemple `text_matches` pour exiger

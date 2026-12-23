@@ -50,7 +50,7 @@ versions ne sont pas les bonnes ou si un contrôle de cohérence a échoué (§ 
 | 2 | `joern-parse.bat <projet> --language javasrc` | `results/joern/cpg.bin` |
 | 3 | `joern-export.bat --repr ast --format dot`, puis `--repr cfg` | `results/joern/ast_dot/`, `results/joern/cfg_dot/` |
 | 4 | `joern-export.bat --repr all --format graphson` | `results/joern/graphson/export.json` |
-| 5 | Suppression de l'ancien dossier, puis `python ../graphs_exports/scripts/export_graphs_joern.py` | `graphs_exports/results/by-joern/` (copie pour lecture humaine, non utilisée par la comparaison) |
+| 5 | Suppression de l'ancien dossier, puis `python ../graphs_exports/scripts/export_graphs_joern.py` | `graphs_exports/results/by-joern/` (copie pour lecture humaine, au même format que l'export retro-doc, non utilisée par la comparaison) |
 | 6 | `javac -g -parameters` dans un dossier temporaire, puis `javap -p -v -c -l` pour chaque classe | `results/reference/javap/` |
 | 7 | `python scripts/compare.py` : jugement de chaque information et contrôles de cohérence | `results/analysis/results.json` |
 | 8 | `python scripts/metrics.py` : **phase de test** (précision, rappel, F-mesure, inclusion) | `results/analysis/metrics.json` |

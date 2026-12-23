@@ -125,3 +125,23 @@ Pour générer une image à partir d'un fichier DOT :
 dot -Tpng out-cfg/0-cfg.dot -o graphe.png
 dot -Tsvg out-cfg/0-cfg.dot -o graphe.svg   # le SVG reste lisible sur les gros graphes
 ```
+
+---
+
+## Export au format retro-doc (pour comparaison visuelle uniquement)
+
+Le script [`export_graphs_joern.py`](graphs_exports/scripts/export_graphs_joern.py) convertit l'export GraphSON de Joern en fichiers AST / CFG par fichier source, avec **la même arborescence que l'export retro-doc** :
+
+```text
+<out>/JavaTest/<chemin du fichier>/ast.json
+<out>/JavaTest/<chemin du fichier>/cfg/<méthode>.json
+```
+
+```bash
+python testing/graphs_exports/scripts/export_graphs_joern.py [graphson] [dossier_sortie]
+# par défaut : testing/comparison/results/joern/graphson/export.json -> testing/graphs_exports/results/by-joern
+```
+
+Ce script sert uniquement à ouvrir côte à côte les graphes Joern et ceux de retro-doc, pour notre propre lecture.
+
+> ℹ️ Il n'intervient **pas** dans la suite des calculs : les scripts de comparaison lisent directement l'export GraphSON de Joern.

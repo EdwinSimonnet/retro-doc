@@ -3,6 +3,8 @@
 # graphs_exports/results/by-joern/, then regenerates everything from scratch, up to the report.
 #
 # Usage (Git Bash, from any folder):   bash scripts/run_all.sh
+# Usage (PowerShell, from testing/comparison):   & "C:\Program Files\Git\bin\bash.exe" scripts/run_all.sh
+#   (not .\run_all.sh, which only opens the file; not plain "bash", which may be WSL's bash)
 #
 # Optional environment variables:
 #   JOERN_HOME              Joern installation folder        (default: /c/Developpement/Joern-cli)

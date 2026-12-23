@@ -29,10 +29,31 @@ bash scripts/run_all.sh
 > **Attention.** La commande **supprime** `comparison/results/` et
 > `graphs_exports/results/by-joern/`, puis les régénère entièrement.
 
-Si un emplacement diffère, il suffit de le préciser devant la commande, par exemple :
+Depuis PowerShell (par exemple avec le venv Python déjà activé), dans le même dossier :
+
+```powershell
+& "C:\Program Files\Git\bin\bash.exe" scripts/run_all.sh
+```
+
+Git Bash hérite alors du `PATH` de PowerShell, donc du `python` du venv.
+
+> **Pièges sous PowerShell.**
+> - `.\scripts\run_all.sh` ne lance **pas** le script : Windows ouvre le fichier avec le
+>   programme associé à l'extension `.sh`, et rien ne s'affiche.
+> - `bash scripts/run_all.sh` peut appeler le bash de **WSL** (`C:\Windows\System32\bash.exe`)
+>   au lieu de Git Bash. Le script échoue alors, car `cygpath` et les chemins `/c/...` n'y
+>   existent pas. `Get-Command bash` indique lequel est utilisé.
+
+Si un emplacement diffère, il suffit de le préciser devant la commande, par exemple (Git Bash) :
 
 ```bash
 JOERN_HOME=/c/joern/joern-cli bash scripts/run_all.sh
+```
+
+ou, depuis PowerShell :
+
+```powershell
+$env:JOERN_HOME = "/c/joern/joern-cli"; & "C:\Program Files\Git\bin\bash.exe" scripts/run_all.sh
 ```
 
 > **Windows.** Sous Git Bash, les commandes Joern sans extension (`joern-parse`…) échouent. Le

@@ -1,0 +1,965 @@
+{
+ "families": [
+  {
+   "key": "ast",
+   "name": "AST facts",
+   "unit": "fact",
+   "reference": 2142,
+   "joern": {
+    "tp": 2124,
+    "fp": 1,
+    "fn": 18,
+    "precision": 0.9995,
+    "recall": 0.9916,
+    "f1": 0.9955
+   },
+   "retro_doc": {
+    "tp": 1354,
+    "fp": 263,
+    "fn": 788,
+    "precision": 0.8374,
+    "recall": 0.6321,
+    "f1": 0.7204
+   },
+   "inclusion": {
+    "retro_doc_correct": 1354,
+    "also_correct_in_joern": 1353,
+    "retro_doc_in_joern": 0.9993,
+    "joern_correct": 2124,
+    "also_correct_in_retro_doc": 1353,
+    "joern_in_retro_doc": 0.637
+   },
+   "retro_doc_only": [
+    {
+     "category": "Method",
+     "attribute": "modifiers",
+     "item": "geometry.Shape.isLargerThan(Shape)",
+     "reference": [
+      "default"
+     ],
+     "retro_doc": [
+      "default"
+     ],
+     "joern": [
+      "public"
+     ]
+    }
+   ],
+   "joern_only_count": 771
+  },
+  {
+   "key": "cfg_steps",
+   "name": "CFG steps",
+   "unit": "statement",
+   "reference": 529,
+   "joern": {
+    "tp": 529,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "retro_doc": {
+    "tp": 451,
+    "fp": 0,
+    "fn": 78,
+    "precision": 1.0,
+    "recall": 0.8526,
+    "f1": 0.9204
+   },
+   "inclusion": {
+    "retro_doc_correct": 451,
+    "also_correct_in_joern": 451,
+    "retro_doc_in_joern": 1.0,
+    "joern_correct": 529,
+    "also_correct_in_retro_doc": 451,
+    "joern_in_retro_doc": 0.8526
+   },
+   "retro_doc_only": [],
+   "joern_only_count": 78
+  },
+  {
+   "key": "cfg_edges",
+   "name": "CFG edges",
+   "unit": "edge",
+   "reference": 769,
+   "joern": {
+    "tp": 769,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "retro_doc": {
+    "tp": 637,
+    "fp": 45,
+    "fn": 132,
+    "precision": 0.934,
+    "recall": 0.8283,
+    "f1": 0.878
+   },
+   "inclusion": {
+    "retro_doc_correct": 637,
+    "also_correct_in_joern": 637,
+    "retro_doc_in_joern": 1.0,
+    "joern_correct": 769,
+    "also_correct_in_retro_doc": 637,
+    "joern_in_retro_doc": 0.8283
+   },
+   "retro_doc_only": [],
+   "joern_only_count": 132
+  },
+  {
+   "key": "cfg_labels",
+   "name": "CFG node labels",
+   "unit": "statement",
+   "reference": 529,
+   "joern": {
+    "tp": 529,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "retro_doc": {
+    "tp": 144,
+    "fp": 297,
+    "fn": 385,
+    "precision": 0.3265,
+    "recall": 0.2722,
+    "f1": 0.2969
+   },
+   "inclusion": {
+    "retro_doc_correct": 144,
+    "also_correct_in_joern": 144,
+    "retro_doc_in_joern": 1.0,
+    "joern_correct": 529,
+    "also_correct_in_retro_doc": 144,
+    "joern_in_retro_doc": 0.2722
+   },
+   "retro_doc_only": [],
+   "joern_only_count": 385
+  },
+  {
+   "key": "complexity",
+   "name": "Cyclomatic complexity",
+   "unit": "method",
+   "reference": 121,
+   "joern": {
+    "tp": 120,
+    "fp": 1,
+    "fn": 1,
+    "precision": 0.9917,
+    "recall": 0.9917,
+    "f1": 0.9917
+   },
+   "retro_doc": {
+    "tp": 77,
+    "fp": 24,
+    "fn": 44,
+    "precision": 0.7624,
+    "recall": 0.6364,
+    "f1": 0.6937
+   },
+   "inclusion": {
+    "retro_doc_correct": 77,
+    "also_correct_in_joern": 76,
+    "retro_doc_in_joern": 0.987,
+    "joern_correct": 120,
+    "also_correct_in_retro_doc": 76,
+    "joern_in_retro_doc": 0.6333
+   },
+   "retro_doc_only": [
+    "math.Calculator.isNumber(String)"
+   ],
+   "joern_only_count": 44
+  }
+ ],
+ "macro_f1": {
+  "joern": 0.9974,
+  "retro_doc": 0.7019
+ },
+ "conclusions": {
+  "joern_finds_all_retro_doc_finds": false,
+  "families_where_joern_misses_retro_doc": [
+   "ast",
+   "complexity"
+  ],
+  "joern_better_f1": [
+   "ast",
+   "cfg_steps",
+   "cfg_edges",
+   "cfg_labels",
+   "complexity"
+  ],
+  "retro_doc_better_f1": [],
+  "equal_f1": []
+ },
+ "ast_detail": [
+  {
+   "category": "Package",
+   "attribute": "name",
+   "reference": 16,
+   "provided": {
+    "joern": 16,
+    "retro_doc": 16
+   },
+   "joern": {
+    "tp": 16,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "retro_doc": {
+    "tp": 16,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   }
+  },
+  {
+   "category": "Import",
+   "attribute": "presence",
+   "reference": 30,
+   "provided": {
+    "joern": 30,
+    "retro_doc": 30
+   },
+   "joern": {
+    "tp": 30,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "retro_doc": {
+    "tp": 30,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   }
+  },
+  {
+   "category": "Type",
+   "attribute": "presence",
+   "reference": 17,
+   "provided": {
+    "joern": 17,
+    "retro_doc": 17
+   },
+   "joern": {
+    "tp": 17,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "retro_doc": {
+    "tp": 17,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   }
+  },
+  {
+   "category": "Type",
+   "attribute": "qualified name",
+   "reference": 17,
+   "provided": {
+    "joern": 17,
+    "retro_doc": 17
+   },
+   "joern": {
+    "tp": 17,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "retro_doc": {
+    "tp": 16,
+    "fp": 1,
+    "fn": 1,
+    "precision": 0.9412,
+    "recall": 0.9412,
+    "f1": 0.9412
+   }
+  },
+  {
+   "category": "Type",
+   "attribute": "kind (class/interface/enum)",
+   "reference": 17,
+   "provided": {
+    "joern": 17,
+    "retro_doc": 17
+   },
+   "joern": {
+    "tp": 17,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "retro_doc": {
+    "tp": 17,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   }
+  },
+  {
+   "category": "Type",
+   "attribute": "modifiers",
+   "reference": 17,
+   "provided": {
+    "joern": 17,
+    "retro_doc": 17
+   },
+   "joern": {
+    "tp": 17,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "retro_doc": {
+    "tp": 17,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   }
+  },
+  {
+   "category": "Type",
+   "attribute": "superclass",
+   "reference": 14,
+   "provided": {
+    "joern": 14,
+    "retro_doc": 14
+   },
+   "joern": {
+    "tp": 14,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "retro_doc": {
+    "tp": 14,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   }
+  },
+  {
+   "category": "Type",
+   "attribute": "interfaces",
+   "reference": 16,
+   "provided": {
+    "joern": 16,
+    "retro_doc": 16
+   },
+   "joern": {
+    "tp": 16,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "retro_doc": {
+    "tp": 16,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   }
+  },
+  {
+   "category": "Type",
+   "attribute": "start line",
+   "reference": 17,
+   "provided": {
+    "joern": 17,
+    "retro_doc": 17
+   },
+   "joern": {
+    "tp": 17,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "retro_doc": {
+    "tp": 17,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   }
+  },
+  {
+   "category": "Type",
+   "attribute": "end line",
+   "reference": 17,
+   "provided": {
+    "joern": 0,
+    "retro_doc": 17
+   },
+   "joern": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 17,
+    "precision": null,
+    "recall": 0.0,
+    "f1": 0.0
+   },
+   "retro_doc": {
+    "tp": 0,
+    "fp": 17,
+    "fn": 17,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0
+   }
+  },
+  {
+   "category": "Method",
+   "attribute": "presence",
+   "reference": 107,
+   "provided": {
+    "joern": 107,
+    "retro_doc": 104
+   },
+   "joern": {
+    "tp": 107,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "retro_doc": {
+    "tp": 104,
+    "fp": 0,
+    "fn": 3,
+    "precision": 1.0,
+    "recall": 0.972,
+    "f1": 0.9858
+   }
+  },
+  {
+   "category": "Method",
+   "attribute": "return type",
+   "reference": 107,
+   "provided": {
+    "joern": 107,
+    "retro_doc": 104
+   },
+   "joern": {
+    "tp": 107,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "retro_doc": {
+    "tp": 103,
+    "fp": 1,
+    "fn": 4,
+    "precision": 0.9904,
+    "recall": 0.9626,
+    "f1": 0.9763
+   }
+  },
+  {
+   "category": "Parameter",
+   "attribute": "name",
+   "reference": 92,
+   "provided": {
+    "joern": 92,
+    "retro_doc": 62
+   },
+   "joern": {
+    "tp": 92,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "retro_doc": {
+    "tp": 62,
+    "fp": 0,
+    "fn": 30,
+    "precision": 1.0,
+    "recall": 0.6739,
+    "f1": 0.8052
+   }
+  },
+  {
+   "category": "Parameter",
+   "attribute": "type",
+   "reference": 92,
+   "provided": {
+    "joern": 92,
+    "retro_doc": 62
+   },
+   "joern": {
+    "tp": 92,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "retro_doc": {
+    "tp": 61,
+    "fp": 1,
+    "fn": 31,
+    "precision": 0.9839,
+    "recall": 0.663,
+    "f1": 0.7922
+   }
+  },
+  {
+   "category": "Method",
+   "attribute": "modifiers",
+   "reference": 107,
+   "provided": {
+    "joern": 107,
+    "retro_doc": 104
+   },
+   "joern": {
+    "tp": 106,
+    "fp": 1,
+    "fn": 1,
+    "precision": 0.9907,
+    "recall": 0.9907,
+    "f1": 0.9907
+   },
+   "retro_doc": {
+    "tp": 104,
+    "fp": 0,
+    "fn": 3,
+    "precision": 1.0,
+    "recall": 0.972,
+    "f1": 0.9858
+   }
+  },
+  {
+   "category": "Method",
+   "attribute": "start line",
+   "reference": 107,
+   "provided": {
+    "joern": 107,
+    "retro_doc": 104
+   },
+   "joern": {
+    "tp": 107,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "retro_doc": {
+    "tp": 104,
+    "fp": 0,
+    "fn": 3,
+    "precision": 1.0,
+    "recall": 0.972,
+    "f1": 0.9858
+   }
+  },
+  {
+   "category": "Method",
+   "attribute": "end line",
+   "reference": 107,
+   "provided": {
+    "joern": 107,
+    "retro_doc": 104
+   },
+   "joern": {
+    "tp": 107,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "retro_doc": {
+    "tp": 0,
+    "fp": 104,
+    "fn": 107,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0
+   }
+  },
+  {
+   "category": "Statement",
+   "attribute": "presence",
+   "reference": 529,
+   "provided": {
+    "joern": 529,
+    "retro_doc": 340
+   },
+   "joern": {
+    "tp": 529,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "retro_doc": {
+    "tp": 340,
+    "fp": 0,
+    "fn": 189,
+    "precision": 1.0,
+    "recall": 0.6427,
+    "f1": 0.7825
+   }
+  },
+  {
+   "category": "Statement",
+   "attribute": "exact text",
+   "reference": 529,
+   "provided": {
+    "joern": 529,
+    "retro_doc": 340
+   },
+   "joern": {
+    "tp": 529,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "retro_doc": {
+    "tp": 201,
+    "fp": 139,
+    "fn": 328,
+    "precision": 0.5912,
+    "recall": 0.38,
+    "f1": 0.4626
+   }
+  },
+  {
+   "category": "Field",
+   "attribute": "presence",
+   "reference": 23,
+   "provided": {
+    "joern": 23,
+    "retro_doc": 22
+   },
+   "joern": {
+    "tp": 23,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "retro_doc": {
+    "tp": 22,
+    "fp": 0,
+    "fn": 1,
+    "precision": 1.0,
+    "recall": 0.9565,
+    "f1": 0.9778
+   }
+  },
+  {
+   "category": "Field",
+   "attribute": "type",
+   "reference": 23,
+   "provided": {
+    "joern": 23,
+    "retro_doc": 22
+   },
+   "joern": {
+    "tp": 23,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "retro_doc": {
+    "tp": 22,
+    "fp": 0,
+    "fn": 1,
+    "precision": 1.0,
+    "recall": 0.9565,
+    "f1": 0.9778
+   }
+  },
+  {
+   "category": "Field",
+   "attribute": "modifiers",
+   "reference": 23,
+   "provided": {
+    "joern": 23,
+    "retro_doc": 22
+   },
+   "joern": {
+    "tp": 23,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "retro_doc": {
+    "tp": 22,
+    "fp": 0,
+    "fn": 1,
+    "precision": 1.0,
+    "recall": 0.9565,
+    "f1": 0.9778
+   }
+  },
+  {
+   "category": "Field",
+   "attribute": "line",
+   "reference": 23,
+   "provided": {
+    "joern": 23,
+    "retro_doc": 22
+   },
+   "joern": {
+    "tp": 23,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "retro_doc": {
+    "tp": 22,
+    "fp": 0,
+    "fn": 1,
+    "precision": 1.0,
+    "recall": 0.9565,
+    "f1": 0.9778
+   }
+  },
+  {
+   "category": "Constructor",
+   "attribute": "presence",
+   "reference": 17,
+   "provided": {
+    "joern": 17,
+    "retro_doc": 0
+   },
+   "joern": {
+    "tp": 17,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "retro_doc": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 17,
+    "precision": null,
+    "recall": 0.0,
+    "f1": 0.0
+   }
+  },
+  {
+   "category": "Constructor",
+   "attribute": "modifiers",
+   "reference": 17,
+   "provided": {
+    "joern": 17,
+    "retro_doc": 0
+   },
+   "joern": {
+    "tp": 17,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "retro_doc": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 17,
+    "precision": null,
+    "recall": 0.0,
+    "f1": 0.0
+   }
+  },
+  {
+   "category": "Constructor",
+   "attribute": "start line",
+   "reference": 17,
+   "provided": {
+    "joern": 17,
+    "retro_doc": 0
+   },
+   "joern": {
+    "tp": 17,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "retro_doc": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 17,
+    "precision": null,
+    "recall": 0.0,
+    "f1": 0.0
+   }
+  },
+  {
+   "category": "Constructor",
+   "attribute": "end line",
+   "reference": 17,
+   "provided": {
+    "joern": 17,
+    "retro_doc": 0
+   },
+   "joern": {
+    "tp": 17,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "retro_doc": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 17,
+    "precision": null,
+    "recall": 0.0,
+    "f1": 0.0
+   }
+  },
+  {
+   "category": "Method",
+   "attribute": "annotations",
+   "reference": 18,
+   "provided": {
+    "joern": 18,
+    "retro_doc": 18
+   },
+   "joern": {
+    "tp": 18,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "retro_doc": {
+    "tp": 18,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   }
+  },
+  {
+   "category": "Enum constant",
+   "attribute": "presence",
+   "reference": 9,
+   "provided": {
+    "joern": 9,
+    "retro_doc": 9
+   },
+   "joern": {
+    "tp": 9,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "retro_doc": {
+    "tp": 9,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   }
+  }
+ ],
+ "cfg_counts": {
+  "joern": {
+   "cc_classic": 108,
+   "cc_extended": 120,
+   "edges_impossible": 0,
+   "edges_missing": 0,
+   "edges_ok": 769,
+   "exceptional_edges_ok": 3,
+   "exceptions_approximate": 0,
+   "fully_correct_cfgs": 121,
+   "labels_altered": 0,
+   "labels_faithful": 3199,
+   "labels_implicit": 240,
+   "labels_synthetic": 259,
+   "methods_with_cfg": 121,
+   "raw_nodes": 3940
+  },
+  "retro_doc": {
+   "cc_classic": 77,
+   "cc_extended": 70,
+   "constructors_without_cfg": 17,
+   "edges_impossible": 45,
+   "edges_missing": 18,
+   "edges_ok": 637,
+   "exceptional_edges_ok": 0,
+   "exceptions_approximate": 3,
+   "fully_correct_cfgs": 76,
+   "labels_altered": 297,
+   "labels_faithful": 132,
+   "labels_implicit": 14,
+   "labels_synthetic": 14,
+   "methods_with_cfg": 101,
+   "methods_without_cfg": 20,
+   "raw_nodes": 659
+  }
+ },
+ "methods_with_code": 121
+}

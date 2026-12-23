@@ -38,8 +38,6 @@ Constant pool:
    #29 = NameAndType        #30:#31       // gcd:(II)I
    #30 = Utf8               gcd
    #31 = Utf8               (II)I
-   #32 = String             #33           // exposant négatif
-   #33 = Utf8               exposant négatif
    #34 = Class              #35           // java/lang/Double
    #35 = Utf8               java/lang/Double
    #36 = Double             NaNd
@@ -96,8 +94,6 @@ Constant pool:
    #90 = Utf8               SourceFile
    #91 = Utf8               MathUtils.java
    #92 = Utf8               BootstrapMethods
-   #93 = String             #94           // n doit être positif : \u0001
-   #94 = Utf8               n doit être positif : \u0001
    #95 = MethodHandle       6:#96         // REF_invokeStatic java/lang/invoke/StringConcatFactory.makeConcatWithConstants:(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/invoke/CallSite;
    #96 = Methodref          #97.#98       // java/lang/invoke/StringConcatFactory.makeConcatWithConstants:(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/invoke/CallSite;
    #97 = Class              #99           // java/lang/invoke/StringConcatFactory
@@ -391,7 +387,6 @@ Constant pool:
          1: ifge          14
          4: new           #7                  // class java/lang/IllegalArgumentException
          7: dup
-         8: ldc           #32                 // String exposant négatif
         10: invokespecial #13                 // Method java/lang/IllegalArgumentException."<init>":(Ljava/lang/String;)V
         13: athrow
         14: lconst_1
@@ -651,6 +646,6 @@ SourceFile: "MathUtils.java"
 BootstrapMethods:
   0: #95 REF_invokeStatic java/lang/invoke/StringConcatFactory.makeConcatWithConstants:(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/invoke/CallSite;
     Method arguments:
-      #93 n doit être positif : \u0001
 InnerClasses:
   public static final #106= #102 of #104; // Lookup=class java/lang/invoke/MethodHandles$Lookup of class java/lang/invoke/MethodHandles
+Binary file (standard input) matches

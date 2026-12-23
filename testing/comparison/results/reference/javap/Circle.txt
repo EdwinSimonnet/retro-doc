@@ -17,8 +17,6 @@ Constant pool:
    #8 = Utf8               (Ljava/lang/String;)V
    #9 = Class              #10            // java/lang/IllegalArgumentException
   #10 = Utf8               java/lang/IllegalArgumentException
-  #11 = String             #12            // Le rayon doit être strictement positif
-  #12 = Utf8               Le rayon doit être strictement positif
   #13 = Methodref          #9.#5          // java/lang/IllegalArgumentException."<init>":(Ljava/lang/String;)V
   #14 = Fieldref           #15.#16        // com/example/geometry/Circle.center:Lcom/example/geometry/Point;
   #15 = Class              #17            // com/example/geometry/Circle
@@ -96,7 +94,6 @@ Constant pool:
          9: ifgt          22
         12: new           #9                  // class java/lang/IllegalArgumentException
         15: dup
-        16: ldc           #11                 // String Le rayon doit être strictement positif
         18: invokespecial #13                 // Method java/lang/IllegalArgumentException."<init>":(Ljava/lang/String;)V
         21: athrow
         22: aload_0
@@ -296,3 +293,4 @@ Constant pool:
       other
 }
 SourceFile: "Circle.java"
+Binary file (standard input) matches

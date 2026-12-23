@@ -259,8 +259,6 @@ Constant pool:
   #260 = Utf8               getEvaluationCount
   #261 = Utf8               ()I
   #262 = InvokeDynamic      #24:#60       // #24:makeConcatWithConstants:(I)Ljava/lang/String;
-  #263 = String             #264          // \n=== Géométrie ===
-  #264 = Utf8               \n=== Géométrie ===
   #265 = Class              #266          // com/example/geometry/Circle
   #266 = Utf8               com/example/geometry/Circle
   #267 = Class              #268          // com/example/geometry/Point
@@ -477,22 +475,14 @@ Constant pool:
   #482 = Utf8               A^T =\n\u0001
   #483 = String             #484          // det(A) = \u0001
   #484 = Utf8               det(A) = \u0001
-  #485 = String             #486          // A symétrique ? \u0001
-  #486 = Utf8               A symétrique ? \u0001
   #487 = String             #488          // moyenne = \u0001
   #488 = Utf8               moyenne = \u0001
-  #489 = String             #490          // médiane = \u0001
-  #490 = Utf8               médiane = \u0001
-  #491 = String             #492          // écart-type = \u0001
-  #492 = Utf8               écart-type = \u0001
   #493 = String             #494          // min = \u0001, max = \u0001
   #494 = Utf8               min = \u0001, max = \u0001
   #495 = String             #496          // modes = \u0001
   #496 = Utf8               modes = \u0001
   #497 = String             #498          // \u0001 => \u0001
   #498 = Utf8               \u0001 => \u0001
-  #499 = String             #500          // Évaluations réussies : \u0001
-  #500 = Utf8               Évaluations réussies : \u0001
   #501 = String             #502          // Aire totale = \u0001
   #502 = Utf8               Aire totale = \u0001
   #503 = String             #504          // Plus grande forme = \u0001
@@ -507,8 +497,6 @@ Constant pool:
   #512 = Utf8               Hexagone convexe ? \u0001
   #513 = String             #514          // Origine dans l\'hexagone ? \u0001
   #514 = Utf8               Origine dans l\'hexagone ? \u0001
-  #515 = String             #516          // Instances de formes créées : \u0001
-  #516 = Utf8               Instances de formes créées : \u0001
   #517 = MethodHandle       6:#518        // REF_invokeStatic java/lang/invoke/StringConcatFactory.makeConcatWithConstants:(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/invoke/CallSite;
   #518 = Methodref          #519.#520     // java/lang/invoke/StringConcatFactory.makeConcatWithConstants:(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/invoke/CallSite;
   #519 = Class              #521          // java/lang/invoke/StringConcatFactory
@@ -1080,7 +1068,6 @@ Constant pool:
     Code:
       stack=10, locals=8, args_size=0
          0: getstatic     #27                 // Field java/lang/System.out:Ljava/io/PrintStream;
-         3: ldc_w         #263                // String \n=== Géométrie ===
          6: invokevirtual #35                 // Method java/io/PrintStream.println:(Ljava/lang/String;)V
          9: new           #265                // class com/example/geometry/Circle
         12: dup
@@ -1381,16 +1368,13 @@ BootstrapMethods:
       #483 det(A) = \u0001
   17: #517 REF_invokeStatic java/lang/invoke/StringConcatFactory.makeConcatWithConstants:(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/invoke/CallSite;
     Method arguments:
-      #485 A symétrique ? \u0001
   18: #517 REF_invokeStatic java/lang/invoke/StringConcatFactory.makeConcatWithConstants:(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/invoke/CallSite;
     Method arguments:
       #487 moyenne = \u0001
   19: #517 REF_invokeStatic java/lang/invoke/StringConcatFactory.makeConcatWithConstants:(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/invoke/CallSite;
     Method arguments:
-      #489 médiane = \u0001
   20: #517 REF_invokeStatic java/lang/invoke/StringConcatFactory.makeConcatWithConstants:(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/invoke/CallSite;
     Method arguments:
-      #491 écart-type = \u0001
   21: #517 REF_invokeStatic java/lang/invoke/StringConcatFactory.makeConcatWithConstants:(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/invoke/CallSite;
     Method arguments:
       #493 min = \u0001, max = \u0001
@@ -1402,7 +1386,6 @@ BootstrapMethods:
       #497 \u0001 => \u0001
   24: #517 REF_invokeStatic java/lang/invoke/StringConcatFactory.makeConcatWithConstants:(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/invoke/CallSite;
     Method arguments:
-      #499 Évaluations réussies : \u0001
   25: #517 REF_invokeStatic java/lang/invoke/StringConcatFactory.makeConcatWithConstants:(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/invoke/CallSite;
     Method arguments:
       #501 Aire totale = \u0001
@@ -1426,7 +1409,7 @@ BootstrapMethods:
       #513 Origine dans l\'hexagone ? \u0001
   32: #517 REF_invokeStatic java/lang/invoke/StringConcatFactory.makeConcatWithConstants:(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/invoke/CallSite;
     Method arguments:
-      #515 Instances de formes créées : \u0001
 InnerClasses:
   public static final #526= #524 of #285; // Kind=class com/example/geometry/Triangle$Kind of class com/example/geometry/Triangle
   public static final #531= #527 of #529; // Lookup=class java/lang/invoke/MethodHandles$Lookup of class java/lang/invoke/MethodHandles
+Binary file (standard input) matches

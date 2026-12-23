@@ -23,8 +23,6 @@ Constant pool:
   #14 = NameAndType        #15:#16        // instanceCount:I
   #15 = Utf8               instanceCount
   #16 = Utf8               I
-  #17 = String             #18            // %s [aire=%.2f, périmètre=%.2f]
-  #18 = Utf8               %s [aire=%.2f, périmètre=%.2f]
   #19 = Methodref          #8.#20         // com/example/geometry/AbstractShape.area:()D
   #20 = NameAndType        #21:#22        // area:()D
   #21 = Utf8               area
@@ -130,7 +128,6 @@ Constant pool:
     flags: (0x0001) ACC_PUBLIC
     Code:
       stack=6, locals=1, args_size=1
-         0: ldc           #17                 // String %s [aire=%.2f, périmètre=%.2f]
          2: iconst_3
          3: anewarray     #2                  // class java/lang/Object
          6: dup
@@ -184,3 +181,4 @@ Constant pool:
         line 8: 0
 }
 SourceFile: "AbstractShape.java"
+Binary file (standard input) matches

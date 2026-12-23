@@ -7,8 +7,6 @@ public class com.example.geometry.Square extends com.example.geometry.Rectangle
   super_class: #4                         // com/example/geometry/Rectangle
   interfaces: 0, fields: 0, methods: 3, attributes: 1
 Constant pool:
-   #1 = String             #2             // Carré
-   #2 = Utf8               Carré
    #3 = Methodref          #4.#5          // com/example/geometry/Rectangle."<init>":(Ljava/lang/String;Lcom/example/geometry/Point;DD)V
    #4 = Class              #6             // com/example/geometry/Rectangle
    #5 = NameAndType        #7:#8          // "<init>":(Ljava/lang/String;Lcom/example/geometry/Point;DD)V
@@ -52,7 +50,6 @@ Constant pool:
     Code:
       stack=7, locals=4, args_size=3
          0: aload_0
-         1: ldc           #1                  // String Carré
          3: aload_1
          4: dload_2
          5: dload_2
@@ -110,3 +107,4 @@ Constant pool:
       center
 }
 SourceFile: "Square.java"
+Binary file (standard input) matches

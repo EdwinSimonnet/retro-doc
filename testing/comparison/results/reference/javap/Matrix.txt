@@ -45,8 +45,6 @@ Constant pool:
    #36 = Utf8               Dimensions incompatibles pour le produit
    #37 = Class              #38           // java/lang/UnsupportedOperationException
    #38 = Utf8               java/lang/UnsupportedOperationException
-   #39 = String             #40           // Matrice non carrée
-   #40 = Utf8               Matrice non carrée
    #41 = Methodref          #37.#12       // java/lang/UnsupportedOperationException."<init>":(Ljava/lang/String;)V
    #42 = Double             -1.0d
    #44 = Methodref          #15.#45       // com/example/math/Matrix.minor:(II)Lcom/example/math/Matrix;
@@ -63,8 +61,6 @@ Constant pool:
    #55 = Utf8               com/example/math/MathUtils
    #56 = Utf8               almostEqual
    #57 = Utf8               (DD)Z
-   #58 = String             #59           // Tailles différentes
-   #59 = Utf8               Tailles différentes
    #60 = Class              #61           // java/lang/StringBuilder
    #61 = Utf8               java/lang/StringBuilder
    #62 = Methodref          #60.#3        // java/lang/StringBuilder."<init>":()V
@@ -692,7 +688,6 @@ Constant pool:
          8: if_icmpeq     21
         11: new           #37                 // class java/lang/UnsupportedOperationException
         14: dup
-        15: ldc           #39                 // String Matrice non carrée
         17: invokespecial #41                 // Method java/lang/UnsupportedOperationException."<init>":(Ljava/lang/String;)V
         20: athrow
         21: aload_0
@@ -1009,7 +1004,6 @@ Constant pool:
         19: if_icmpeq     32
         22: new           #7                  // class java/lang/IllegalArgumentException
         25: dup
-        26: ldc           #58                 // String Tailles différentes
         28: invokespecial #11                 // Method java/lang/IllegalArgumentException."<init>":(Ljava/lang/String;)V
         31: athrow
         32: return
@@ -1132,3 +1126,4 @@ Constant pool:
           stack = []
 }
 SourceFile: "Matrix.java"
+Binary file (standard input) matches

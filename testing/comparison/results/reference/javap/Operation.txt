@@ -57,8 +57,6 @@ Constant pool:
    #48 = Utf8               ()I
    #49 = Class              #50           // java/lang/ArithmeticException
    #50 = Utf8               java/lang/ArithmeticException
-   #51 = String             #52           // Division par zéro
-   #52 = Utf8               Division par zéro
    #53 = Methodref          #49.#54       // java/lang/ArithmeticException."<init>":(Ljava/lang/String;)V
    #54 = NameAndType        #39:#55       // "<init>":(Ljava/lang/String;)V
    #55 = Utf8               (Ljava/lang/String;)V
@@ -142,8 +140,6 @@ Constant pool:
   #133 = Utf8               SourceFile
   #134 = Utf8               Operation.java
   #135 = Utf8               BootstrapMethods
-  #136 = String             #137          // Opération inconnue : \u0001
-  #137 = Utf8               Opération inconnue : \u0001
   #138 = String             #139          // Symbole inconnu : \u0001
   #139 = Utf8               Symbole inconnu : \u0001
   #140 = MethodHandle       6:#141        // REF_invokeStatic java/lang/invoke/StringConcatFactory.makeConcatWithConstants:(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/invoke/CallSite;
@@ -301,7 +297,6 @@ Constant pool:
         71: ifne          84
         74: new           #49                 // class java/lang/ArithmeticException
         77: dup
-        78: ldc           #51                 // String Division par zéro
         80: invokespecial #53                 // Method java/lang/ArithmeticException."<init>":(Ljava/lang/String;)V
         83: athrow
         84: dload_1
@@ -529,9 +524,9 @@ SourceFile: "Operation.java"
 BootstrapMethods:
   0: #140 REF_invokeStatic java/lang/invoke/StringConcatFactory.makeConcatWithConstants:(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/invoke/CallSite;
     Method arguments:
-      #136 Opération inconnue : \u0001
   1: #140 REF_invokeStatic java/lang/invoke/StringConcatFactory.makeConcatWithConstants:(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/invoke/CallSite;
     Method arguments:
       #138 Symbole inconnu : \u0001
 InnerClasses:
   public static final #151= #147 of #149; // Lookup=class java/lang/invoke/MethodHandles$Lookup of class java/lang/invoke/MethodHandles
+Binary file (standard input) matches

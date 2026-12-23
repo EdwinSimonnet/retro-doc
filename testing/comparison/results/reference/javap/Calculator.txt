@@ -85,8 +85,6 @@ Constant pool:
    #76 = NameAndType        #77:#78       // apply:(DD)D
    #77 = Utf8               apply
    #78 = Utf8               (DD)D
-   #79 = String             #80           // Expression mal formée
-   #80 = Utf8               Expression mal formée
    #81 = Methodref          #8.#82        // com/example/math/Calculator.evaluateRpn:(Ljava/lang/String;)D
    #82 = NameAndType        #83:#37       // evaluateRpn:(Ljava/lang/String;)D
    #83 = Utf8               evaluateRpn
@@ -152,12 +150,6 @@ Constant pool:
   #143 = Utf8               SourceFile
   #144 = Utf8               Calculator.java
   #145 = Utf8               BootstrapMethods
-  #146 = String             #147          // Expression invalide près de : \u0001
-  #147 = Utf8               Expression invalide près de : \u0001
-  #148 = String             #149          // Évaluation terminée pour : \u0001
-  #149 = Utf8               Évaluation terminée pour : \u0001
-  #150 = String             #151          // Erreur arithmétique : \u0001
-  #151 = Utf8               Erreur arithmétique : \u0001
   #152 = String             #153          // Expression invalide : \u0001
   #153 = Utf8               Expression invalide : \u0001
   #154 = MethodHandle       6:#155        // REF_invokeStatic java/lang/invoke/StringConcatFactory.makeConcatWithConstants:(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/invoke/CallSite;
@@ -270,7 +262,6 @@ Constant pool:
        159: if_icmpeq     172
        162: new           #52                 // class java/lang/IllegalStateException
        165: dup
-       166: ldc           #79                 // String Expression mal formée
        168: invokespecial #58                 // Method java/lang/IllegalStateException."<init>":(Ljava/lang/String;)V
        171: athrow
        172: aload_0
@@ -477,15 +468,13 @@ SourceFile: "Calculator.java"
 BootstrapMethods:
   0: #154 REF_invokeStatic java/lang/invoke/StringConcatFactory.makeConcatWithConstants:(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/invoke/CallSite;
     Method arguments:
-      #146 Expression invalide près de : \u0001
   1: #154 REF_invokeStatic java/lang/invoke/StringConcatFactory.makeConcatWithConstants:(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/invoke/CallSite;
     Method arguments:
-      #148 Évaluation terminée pour : \u0001
   2: #154 REF_invokeStatic java/lang/invoke/StringConcatFactory.makeConcatWithConstants:(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/invoke/CallSite;
     Method arguments:
-      #150 Erreur arithmétique : \u0001
   3: #154 REF_invokeStatic java/lang/invoke/StringConcatFactory.makeConcatWithConstants:(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/invoke/CallSite;
     Method arguments:
       #152 Expression invalide : \u0001
 InnerClasses:
   public static final #165= #161 of #163; // Lookup=class java/lang/invoke/MethodHandles$Lookup of class java/lang/invoke/MethodHandles
+Binary file (standard input) matches

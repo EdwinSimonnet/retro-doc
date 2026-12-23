@@ -161,12 +161,7 @@ Les résultats dépendent des versions de Joern et de `javac` : une autre versio
 produire d'autres graphes, ou les écrire dans un autre format ; une autre version de `javac` peut
 compiler autrement certaines constructions. L'étude est donc **figée sur une version de chacun**
 (données dans le [fichier 7](07-retro-doc-vs-joern-run.md#1-prérequis)).
-
 `run_all.sh` vérifie ces versions **avant toute autre action** et s'arrête si elles diffèrent.
-Il n'y a donc pas de tests du comparateur sur des cas connus : avec des entrées fixes, le
-comparateur donne toujours le même résultat. Changer de version est une décision explicite, qui
-oblige à revérifier les résultats (voir le
-[fichier 7](07-retro-doc-vs-joern-run.md#5-changer-de-version-de-joern-ou-de-javac)).
 
 ## 8. Limites de la démarche
 
@@ -178,6 +173,10 @@ oblige à revérifier les résultats (voir le
   ligne comptent pour une seule étape.
 - **Les enchaînements vers un `catch` ne sont exigés d'aucun outil.** Ils sont seulement
   acceptés.
+- **Les scores dépendent des règles de jugement.** Ces règles sont des choix de méthode : une
+  autre règle donnerait d'autres chiffres. Elles sont les mêmes pour les deux outils, sauf trois.
+  Chaque choix, sa raison et l'outil qu'il avantage sont récapitulés dans le
+  [fichier 6, § 7](06-retro-doc-vs-joern-rules.md#7-récapitulatif-des-choix-de-méthode).
 - **La référence dépend du compilateur** `javac` et de l'analyse du source faite par
   `java_reference.py`.
 - **L'export retro-doc est pris tel quel.** S'il est régénéré, il faut relancer la comparaison.

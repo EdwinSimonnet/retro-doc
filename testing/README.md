@@ -11,7 +11,7 @@ Guides pour lancer Retro-Doc en local, exporter les graphes générés et les co
 | 3 | [Joern](03-joern.md) | Présentation de Joern, installation sous Windows, création du CPG, export des graphes avec `joern-export` et visualisation des fichiers DOT. |
 | 4 | [Bug Windows : `joern cpg.bin`](04-joern-bug-windows.md) | Pourquoi `joern <chemin\vers\cpg.bin>` plante au démarrage sous Windows, comment contourner le problème et utiliser la version corrigée. |
 | 5 | [Comparaison retro-doc / Joern : objectif et méthode](05-retro-doc-vs-joern-method.md) | Les trois questions posées, la référence indépendante (`javac` + source), les cinq familles comparées, la mise au même niveau des CFG, les versions figées, les limites. |
-| 6 | [Comparaison : règles de jugement et métriques](06-retro-doc-vs-joern-rules.md) | Comment chaque texte, information d'AST, enchaînement de CFG et complexité est jugé, puis comment sont calculés précision, rappel, F-mesure et taux d'inclusion. |
+| 6 | [Comparaison : règles de jugement et métriques](06-retro-doc-vs-joern-rules.md) | Comment chaque texte, information d'AST, enchaînement de CFG et complexité est jugé, puis comment sont calculés précision, rappel, F-mesure et taux d'inclusion. Récapitulatif des choix de méthode : ce qui a été choisi, pourquoi, et quel outil en profite. |
 | 7 | [Comparaison : lancer](07-retro-doc-vs-joern-run.md) | Versions exigées, la commande unique `run_all.sh`, ses étapes, les contrôles automatiques, le changement de version, le rôle de chaque script. |
 | 8 | [Comparaison : lire les résultats](08-retro-doc-vs-joern-results.md) | Fichiers produits, sections du rapport, structure de `results.json` et `metrics.json`, copie `by-joern/`. |
 

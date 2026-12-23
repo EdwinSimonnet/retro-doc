@@ -61,11 +61,14 @@ Points importants :
 
 - Les sections 1 à 4 **ne calculent aucun score**. Elles ne font que classer.
 - Seule la section 6 calcule les métriques et compare les deux outils.
-- Les règles sont **les mêmes pour les deux outils**, avec une seule exception, signalée au § 2
-  (et elle avantage retro-doc).
-- Ces règles sont des **choix de méthode** : on aurait pu en faire d'autres. Elles sont codées
-  dans les scripts de `comparison/scripts/` ; l'emplacement exact est donné en fin de chaque
-  section.
+- Les règles sont **les mêmes pour les deux outils**, avec **trois exceptions**, listées au
+  [§ 7.2](#72-les-trois-règles-différentes-entre-les-deux-outils).
+- Ces règles sont des **choix de méthode** : on aurait pu en faire d'autres, et **les scores en
+  dépendent**. Le [§ 7](#7-récapitulatif-des-choix-de-méthode) les reprend tous : ce qui a été
+  choisi, pourquoi, ce qu'on aurait pu choisir d'autre, et quel outil en profite.
+- Chaque règle est codée dans **une seule fonction** des scripts de `comparison/scripts/`, donnée
+  en fin de chaque section (*Codé dans : …*). Pour tester une autre règle, il suffit de modifier
+  cette fonction puis de relancer la comparaison (voir le [§ 7.4](#74-tester-un-autre-choix)).
 
 | Section | Question à laquelle elle répond | Utilisée par |
 |---|---|---|
@@ -75,6 +78,7 @@ Points importants :
 | [4. Texte des points du CFG](#4-texte-des-points-du-cfg) | Le libellé de chaque point du CFG reproduit-il le code ? | § 6 |
 | [5. Types d'altérations](#5-types-daltérations) | Quand un texte est faux, de quelle façon l'est-il ? | rapport seulement |
 | [6. Métriques](#6-métriques) | Quelle précision, quel rappel, quelle F-mesure pour chaque outil ? Joern retrouve-t-il ce que trouve retro-doc ? | rapport |
+| [7. Récapitulatif des choix de méthode](#7-récapitulatif-des-choix-de-méthode) | Quels choix ont été faits, pourquoi, et quel outil en profite ? | lecteur |
 
 ---
 
@@ -138,11 +142,11 @@ Rappel de vocabulaire :
 | **Modificateurs** d'une classe ou d'une méthode | Ils contiennent tous ceux écrits dans le source, et aucun qui serait faux pour le compilateur. | Le compilateur ajoute parfois des mots-clés sous-entendus. Exemple : une méthode d'interface est `abstract` même si ce n'est pas écrit ; un outil qui l'indique n'a pas tort. |
 | **Modificateurs** d'un champ | Exactement ceux du source, ni plus ni moins. | Pour les champs, il n'y a pas d'ambiguïté de ce genre. |
 | **Types** (retour, paramètres, champs) | Le bon type, sans regarder les génériques. | `java.util.List` est accepté pour `List<Shape>`. |
-| **Classe mère et interfaces** | retro-doc : le nom simple suffit. Joern : le nom qualifié exact est exigé. | retro-doc ne fournit que le nom simple. **C'est la seule règle différente entre les deux outils**, et elle avantage retro-doc. |
-| **Classe déclarée avec un mauvais nom qualifié** | Elle est quand même comptée comme **présente** si une classe de même nom simple existe dans le même fichier. Son nom qualifié est compté **à part** comme une erreur. | Pour ne pas pénaliser deux fois la même erreur (classe « absente » + nom faux). |
+| **Classe mère et interfaces** | retro-doc : le nom simple suffit. Joern : le nom qualifié exact est exigé. | retro-doc ne fournit que le nom simple. **Règle différente entre les deux outils**, qui avantage retro-doc (voir § 7.2). |
+| **Classe déclarée avec un mauvais nom qualifié** | retro-doc seulement : elle est quand même comptée comme **présente** si une classe de même nom simple existe dans le même fichier. Son nom qualifié est compté **à part** comme une erreur. | Pour ne pas pénaliser deux fois la même erreur (classe « absente » + nom faux). Pour Joern, la classe est cherchée par son seul nom qualifié : ce repli ne lui est pas appliqué. **Règle différente entre les deux outils** (voir § 7.2). |
 | **Ligne de début** | La ligne de la déclaration, ou celle de sa première annotation (`@Override`…). | Les deux conventions existent ; aucune n'est fausse. |
 | **Ligne de fin** | Obligatoirement la ligne de l'accolade fermante `}`. | |
-| **Instructions** | Seules les lignes qui portent du code réellement exécuté (d'après le bytecode) sont examinées. Leur texte est jugé avec la règle du § 1. | `double x;` (déclaration sans valeur) ne produit aucun code exécuté : ce n'est pas une instruction. |
+| **Instructions** | Seules les lignes qui portent du code réellement exécuté (d'après le bytecode) sont examinées. Leur texte est jugé avec la règle du § 1 : pour retro-doc, **tous** les textes qu'il donne pour la ligne doivent être fidèles ; pour Joern, **un seul** suffit. | `double x;` (déclaration sans valeur) ne produit aucun code exécuté : ce n'est pas une instruction. Joern rattache souvent plusieurs nœuds à une même ligne (une structure de contrôle et sa condition, par exemple). **Règle différente entre les deux outils** (voir § 7.2). |
 
 ### 2.3 Exemple
 
@@ -365,3 +369,77 @@ humaine :
 
 *Codé dans : `metrics.py` (toutes les mesures, écrites dans `metrics.json`) ; `report.py`
 (tableaux et phrases de conclusion).*
+
+---
+
+## 7. Récapitulatif des choix de méthode
+
+**À quoi ça sert.** Les sections 1 à 6 donnent les règles une par une. Cette section les reprend
+toutes pour répondre à trois questions : **qu'est-ce qui a été choisi, pourquoi, et quel outil en
+profite ?** Elle ne contient aucune règle nouvelle.
+
+### 7.1 Pourquoi il a fallu faire des choix
+
+La référence (bytecode + source) dit **ce qu'est** le code. Elle ne dit pas **à partir de
+quelle différence** la réponse d'un outil devient fausse. Par exemple, faut-il refuser
+`a=b+1` pour `a = b + 1;` ? Exiger un saut vers le `catch` après chaque instruction ? Fixer ce
+seuil est un choix : un autre seuil aurait été défendable, et aurait donné d'autres scores.
+
+Tous les choix suivent les quatre mêmes principes :
+
+1. **Ne pas sanctionner une simple différence de présentation**, ni le choix d'une convention
+   quand plusieurs existent et qu'aucune n'est fausse.
+2. **Sanctionner toute différence qui change le sens** du code, même petite.
+3. **Ne pas exiger ce qu'aucun outil ne peut raisonnablement fournir**, comme tous les sauts
+   possibles vers un `catch`.
+4. **Appliquer la même règle aux deux outils**, sauf quand leurs formats sont trop différents
+   pour le permettre (§ 7.2).
+
+### 7.2 Les trois règles différentes entre les deux outils
+
+| Information | Règle pour retro-doc | Règle pour Joern | Pourquoi | Outil avantagé |
+|---|---|---|---|---|
+| Classe mère et interfaces (§ 2) | Le nom simple suffit | Le nom qualifié exact est exigé | retro-doc ne fournit que le nom simple ; l'exiger qualifié rendrait l'information toujours fausse. | retro-doc |
+| Classe déclarée avec un mauvais nom qualifié (§ 2) | Comptée présente si une classe de même nom simple existe dans le fichier | Cherchée par son seul nom qualifié | Ne pas compter deux fois la même erreur chez retro-doc (classe absente + nom faux). | retro-doc |
+| Texte des instructions (§ 2) | **Tous** ses textes pour la ligne doivent être fidèles | **Un seul** de ses textes pour la ligne suffit | Joern rattache souvent plusieurs nœuds à la même ligne (une structure de contrôle et sa condition, par exemple). | Joern |
+
+### 7.3 Les choix communs aux deux outils
+
+| § | Choix retenu | Pourquoi | Autre choix possible | Effet du choix retenu |
+|---|---|---|---|---|
+| 1 | Pour un texte recopié, on ignore les espaces, le `;` final, les génériques `< >` et le préfixe `this.` | Ces différences ne changent pas le sens (principe 1). | Exiger une copie exacte | Évite de compter comme fausses des recopies justes, chez les deux outils. |
+| 1 | Toute autre différence rend le texte faux, même si le sens semble proche | Juger si deux textes « veulent dire la même chose » demanderait une interprétation, donc un jugement humain (principe 2). | Accepter les textes de même sens | Le jugement reste automatique et reproductible. |
+| 2 | Modificateurs d'une classe ou d'une méthode : les mots-clés sous-entendus sont acceptés | Le compilateur les ajoute : un outil qui les indique dit vrai (principe 1). | Exiger exactement ceux écrits dans le source | Ne sanctionne pas un outil qui affiche `abstract` pour une méthode d'interface. |
+| 2 | Modificateurs d'un champ : exactement ceux du source | Aucun mot-clé sous-entendu n'a été prévu pour les champs. | Même tolérance que pour les méthodes | Règle plus stricte que pour les méthodes. |
+| 2 | Ligne de début : celle de la déclaration ou celle de la première annotation | Les deux conventions existent (principe 1). | Une seule convention | Aucun outil n'est sanctionné pour sa convention. |
+| 2 | Ligne de fin : obligatoirement celle de `}` | Il n'y a qu'une convention raisonnable. | Accepter aussi la dernière instruction | — |
+| 2 | Seules les lignes de code réellement exécuté (d'après le bytecode) sont des instructions | C'est l'arbitre indépendant : aucun des deux outils ne décide de ce qui compte. | Prendre toutes les lignes du source | `double x;` n'est demandé à aucun outil. |
+| 2 | Une information qu'un outil ne sait pas exprimer est **non fournie** (par exemple `throws` et `import static`, absents des données Joern) | On mesure ce que l'outil donne, pas ce qu'il pourrait donner. | Retirer cette information du calcul pour cet outil | Baisserait le rappel de Joern. Sans effet sur JavaTest, qui n'a ni `throws` ni `import static`. |
+| 3.1 | Sauts vers un `catch` : acceptés s'ils sont là, pas exigés | Presque chaque instruction peut provoquer une erreur ; aucun outil ne dessine tous ces sauts (principe 3). | Les exiger, ou les interdire | Neutre pour les deux. Concerne surtout Joern, qui en dessine quelques-uns. |
+| 3.1 | Le saut ajouté par `javac` à la fin d'un `finally` est classé exceptionnel | Il n'est écrit nulle part dans le source (principe 3). | L'exiger | Aucun outil n'est sanctionné pour ne pas l'avoir dessiné. |
+| 3.1 | Les flèches `exception` de retro-doc qui partent du `try` sont **approximatives** (neutres), et non impossibles | Elles ne sont pas exactes (l'erreur vient d'une instruction du bloc), mais pas absurdes non plus. | Les compter comme impossibles | Avantage retro-doc, seul outil à en dessiner. |
+| 6.1 | Une méthode sans CFG compte tous ses éléments comme **manquants** | L'outil ne dit rien sur cette méthode : tout ce qu'il fallait trouver est manqué. | Retirer ces méthodes du calcul | Baisse le rappel de retro-doc, qui n'a pas de CFG pour ses constructeurs. |
+| 3.2 | Complexité : deux conventions acceptées (classique et étendue) | Les deux sont courantes (principe 1). | Une seule convention | Aucun outil n'est sanctionné pour sa convention. |
+| 3.2 | Complexité de Joern : calculée à partir de son graphe (*flèches − points + 2*) | Joern ne la donne pas directement. | Ne pas noter Joern sur la complexité | Permet de comparer les deux outils sur cette famille. |
+| 4 | Libellés « élément implicite rendu explicite » et « technique » : pas des erreurs | L'outil ajoute de l'information sans déformer le code. | Les compter comme altérés | Avantage surtout Joern, qui produit beaucoup de ces libellés (`this`, `$idx0`, `<lambda>`…). |
+| 6.1 | Une information fausse compte à la fois en FP et en FN | Elle est à la fois une affirmation fausse et une information juste non trouvée. C'est la convention habituelle. | La compter seulement en FP | Pénalise davantage l'outil qui se trompe que celui qui ne dit rien. |
+| 6.2 | Moyenne « macro » des cinq F-mesures | Chaque aspect (AST, étapes, enchaînements, libellés, complexité) pèse autant. | Moyenne « micro », qui additionne d'abord tous les éléments | Sans ce choix, les faits d'AST, beaucoup plus nombreux, décideraient presque seuls. |
+| 5 | Les types d'altérations ne comptent pas dans les métriques | Ils expliquent une erreur déjà comptée ; les compter la compterait deux fois. | Pondérer les erreurs selon leur type | Toutes les erreurs pèsent autant. |
+
+Les nombres exacts (combien de libellés techniques, de flèches approximatives, de méthodes sans
+CFG…) sont dans le rapport, section « CFG in detail » (voir le
+[fichier 8](08-retro-doc-vs-joern-results.md)).
+
+### 7.4 Tester un autre choix
+
+Chaque choix est codé dans une seule fonction, indiquée en fin de section (*Codé dans : …*). Pour
+mesurer l'effet d'un autre choix :
+
+1. modifier cette fonction dans `comparison/scripts/` (par exemple `text_matches` pour exiger
+   une copie exacte) ;
+2. relancer la comparaison complète (`bash scripts/run_all.sh`, voir le
+   [fichier 7](07-retro-doc-vs-joern-run.md)) ;
+3. comparer le nouveau `report.md` à l'ancien.
+
+Si les conclusions du rapport changent, la comparaison est sensible à ce choix : il faut alors le
+signaler en présentant les résultats.

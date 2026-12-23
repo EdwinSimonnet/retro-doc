@@ -9,6 +9,7 @@ risque : une nouvelle exécution le régénère.
 
 | Je veux… | Fichier |
 |---|---|
+| Savoir quel outil est meilleur sur quoi | `results/analysis/report.md`, section Verdict, en tête (§ 3) |
 | Les scores et les conclusions | `results/analysis/report.md`, section 2 (§ 3) |
 | Savoir ce que Joern ne retrouve pas de retro-doc | `results/analysis/report.md`, section 3 (§ 3) |
 | Les scores sous forme exploitable par un programme | `results/analysis/metrics.json` (§ 5) |
@@ -64,6 +65,7 @@ Le rapport est écrit en anglais :
 
 | Section du rapport | Contenu |
 |---|---|
+| Verdict: which tool is better at what | En tête du rapport, une phrase par critère qui nomme l'outil le meilleur (ou l'égalité), choisie par règle fixe à partir de `metrics.json` : score global, F-mesure de chaque famille, F-mesure de chaque type d'information d'AST, compteurs CFG (pour les erreurs, le moins est le mieux). Aucun seuil : le moindre écart désigne un meilleur outil. |
 | 0. Inputs and tool versions | Projet analysé, export retro-doc, versions des outils |
 | 1. Consistency checks | Contrôles de cohérence (voir [fichier 7](07-retro-doc-vs-joern-run.md#4-contrôles-automatiques)). Un échec est signalé par un avertissement en tête du rapport : les résultats ne doivent alors pas être utilisés. |
 | 2. Summary | **Questions 2 et 3** : précision, rappel et F-mesure de chaque outil pour les cinq familles, moyenne des F-mesures, taux d'inclusion dans les deux sens, conclusions choisies par règle |

@@ -13,11 +13,14 @@ Guides pour lancer Retro-Doc en local, exporter les graphes générés et les co
 | 5 | [Comparaison retro-doc / Joern : objectif et méthode](05-retro-doc-vs-joern-method.md) | Les trois questions posées, la référence indépendante (`javac` + source), les cinq familles comparées, la mise au même niveau des CFG, les versions figées, les limites. |
 | 6 | [Comparaison : règles de jugement et métriques](06-retro-doc-vs-joern-rules.md) | Comment chaque texte, information d'AST, enchaînement de CFG et complexité est jugé, puis comment sont calculés précision, rappel, F-mesure et taux d'inclusion. Récapitulatif des choix de méthode : ce qui a été choisi, pourquoi, et quel outil en profite. |
 | 7 | [Comparaison : lancer](07-retro-doc-vs-joern-run.md) | Versions exigées, la commande unique `run_all.sh`, ses étapes, les contrôles automatiques, le changement de version, le rôle de chaque script. |
-| 8 | [Comparaison : lire les résultats](08-retro-doc-vs-joern-results.md) | Fichiers produits, sections du rapport, structure de `results.json` et `metrics.json`, copie `by-joern/`. |
+| 8 | [Comparaison : lire les résultats](08-retro-doc-vs-joern-results.md) | Fichiers produits, sections du rapport (dont le verdict « quel outil est meilleur sur quoi »), structure de `results.json` et `metrics.json`, copie `by-joern/`. |
 
 ## Autres contenus du dossier
 
 - [`repos_test/JavaTest/`](repos_test/JavaTest/) : petit projet Java (packages `math` et `geometry`) qui sert de dépôt de test.
+- [`comparison/`](comparison/) : la comparaison retro-doc / Joern (guides 5 à 8) :
+  - [`scripts/`](comparison/scripts/) : `run_all.sh` et les scripts Python qu'il enchaîne (rôle de chacun : [guide 7](07-retro-doc-vs-joern-run.md)) ;
+  - [`results/`](comparison/results/) : tout ce que produit `run_all.sh` (`versions.txt`, `joern/`, `reference/`, `analysis/`), dont le rapport final [`analysis/report.md`](comparison/results/analysis/report.md) (détail : [guide 8](08-retro-doc-vs-joern-results.md)).
 - [`graphs_exports/`](graphs_exports/) : export des graphes (AST, CFG, etc.), organisé comme [`comparison/`](comparison/) :
   - [`scripts/`](graphs_exports/scripts/) : les deux scripts d'export, qui écrivent dans `graphs_exports/results/` :
     - [`export_graphs_retro-doc.py`](graphs_exports/scripts/export_graphs_retro-doc.py) : export des graphes retro-doc depuis MongoDB (voir le guide 2) ;
